@@ -1,0 +1,23 @@
+{
+  "PreviousP16PlayCount": 51,
+  "CurrentDiscoveredP16PlayCount": 52,
+  "Added": [
+    "AnimalCafe.Tests.PlayMode.Phase16.EconomyInstalledSceneTests.MainRealSalesArchiveAcrossFormalDaysAndNavigateInBothSizes"
+  ],
+  "Removed": [],
+  "LegacyCompactPlayCount": 180,
+  "CurrentCompactPlayExpected": 232,
+  "Selectors": 101,
+  "NativeExtendedRun": {
+    "passed": 50,
+    "failed": 2,
+    "skipped": 0
+  },
+  "CorrectedGraphicsBatchRun": {
+    "passed": 52,
+    "failed": 0,
+    "skipped": 0
+  },
+  "CompactRerun": false,
+  "CloudCI": false
+}

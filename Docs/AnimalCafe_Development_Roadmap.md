@@ -1,5 +1,7 @@
 # AnimalCafe Development Roadmap
 
+> **P16 开发、桌面 MT 与 Owner 补测完成，正在提交 PR（2026-12-06，当前工作分支）。** Owner批准Design、Implementation Plan与含MT的Testing Plan，并选择subagent逐Task执行。工作位于项目内`.worktrees/phase-16-economy`，branch `codex/phase-16-economy`。Task1–6、此前完整回归与最终独立审查已完成；Owner三项补测于12-05确认，Main非空日报与双尺寸历史导航于12-06补测通过，最新P16 PlayMode52 PASS。Owner现已授权commit／push／创建PR；CI、merge及merged-main检查未执行，真实长周期和设备验收仍单列。P15旧快照和验收边界保留。见[P16 Design](superpowers/specs/2026-11-28-phase-16-economy-design.md)、[实施计划](superpowers/plans/2026-11-28-phase-16-economy.md)、[Testing Plan](superpowers/specs/2026-11-28-phase-16-economy-test-plan.md)、[Main追加验证](Phase16_Main_Report_Verification_2026-12-06.md)。
+
 > **P15 工程收尾完成，PR #15 已合并。** 2026-11-24 合并为 `224e7c7`；云端精简 CI：Edit1582 PASS，Play179 PASS / 0 FAIL / 1 既有 D2 SKIP；实际 merged-main 定向检查：Edit75 PASS、Play77 PASS、配置检查10 PASS。本地 main 已 fast-forward，原 P15 分支及 worktree 已清理。D2 仍为 NOT_PROVEN；Owner 观感、真实8小时周期、Player／设备及挂起恢复等既有验收边界保留。可进入 P16 设计准备，尚未开始 P16 实现。见[当前收尾与证据](Phase15_Validation_Report.md)、[已合并 PR #15](https://github.com/zhengparker/AnimalCafe/pull/15)与[成功 CI](https://github.com/zhengparker/AnimalCafe/actions/runs/45474112047)。
 
 > **历史快照说明：** 下方带日期的开发／失败记录保留其当时源码与验收范围，不覆盖上方工程收尾结论。原证据已迁移到本机 `outputs/p15-closeout-20261124/worktree-local-files/outputs/phase15/`；文中的本地证据链接仅供本机使用，GitHub 端请使用 PR／CI 链接。
@@ -1373,7 +1375,11 @@ Owner 已确认正式默认：现实营业28800秒，真实Closing排空后再�
 
 ### Readiness
 
-P15工程基线已合入main并通过合并后检查，可以开始P16设计准备。截至本次收尾，P16尚无独立spec、测试清单或implementation plan，尚未开始实现；具体经济规则须在该阶段设计中确认。本次只更新P15收尾事实，不扩展下面既有Scope。
+`Engineering Complete / Desktop MT and Owner Follow-up Complete`（2026-12-06）。P15工程基线已合入main；P16独立Design、Implementation Plan及含MT的Testing Plan已建立并获Owner批准，采用subagent逐Task执行。基础规则：初始0 Coins、Coffee10 Coins/杯、付款立即入账、装修未取餐全额退款、实际取餐计卖出量、Rest归档；日报仅卖出量与收益，支持简单历史查看。当前基线与Task进度保存在此工作分支的`.superpowers/sdd/2026-11-28-phase-16-economy/progress.md`；此前整阶段定向测试（Edit41、Play51）、完整回归（Edit4,373 PASS；Play1,703 PASS、0 FAIL、16项既有SKIP）及最终独立审查通过，无未关闭问题。Agent 桌面检查已执行，Owner 于 2026-12-05 确认 Main 正常开店、Prepared 柜台修改退款、本人观感三项完成；2026-12-06 Main 有数据日报与历史导航 integration 补测 3 PASS，真实订单和 drain、测试时钟跨等待，关闭该项缺口。真实长周期、设备和正式 closeout 仍单列，不自动进入P17或CI/merge。
+
+此前2026-11-24交接仅允许设计准备且尚无P16文档，是历史状态；本次批准不覆盖P15仍保留的D2/Owner/8小时/设备等证据边界。
+
+本轮桌面验收由 Agent 委托检查和 Owner 三项补测共同完成，无需重做 MT01–09；确认及证据范围见[Phase16 Beginner Guide](Phase16_Beginner_Guide.md)和[Phase16 Validation Report](Phase16_Validation_Report.md)。此前 P16 自身92/92 PASS；2026-12-06 新增 Main 用例后的完整 P16 PlayMode 定向回归52 PASS / 0 FAIL / 0 SKIP，Python contract 11 PASS，当前 compact Play discovery 基线同步为232，未重跑完整compact。[Main 非空日报追加报告](Phase16_Main_Report_Verification_2026-12-06.md)独立记录新增测试、运行模式差异及截图。真实长周期、设备与CI/merge继续保留实际未执行状态。
 
 ### Goal
 
@@ -2978,6 +2984,8 @@ Phase 50 先证明共享 Touch UI 和 gesture rules；本 Phase 只处理 platfo
 ---
 
 ## 7. Current Next Step
+
+**2026-12-06 当前入口：P16工程实现、此前完整回归与独立审查完成，Agent桌面MT、Owner三项补测及Main非空日报integration补测完成。** 开发分支与项目内worktree保留，见[操作指南](Phase16_Beginner_Guide.md)、[验证报告](Phase16_Validation_Report.md)和[Main补测截图](Phase16_Main_Report_Verification_2026-12-06.md)。真实长周期和设备验证仍单列；P17尚未开始，CI/merge仍待明确授权。
 
 **2026-11-24 当前入口：P15工程收尾完成，进入P16设计准备。** PR #15、成功compact CI、merged-main验证、本地fast-forward与原P15分支清理均已完成，见[当前Validation Report](Phase15_Validation_Report.md)。下一步准备P16 Economy & Daily Report的独立spec、测试清单与implementation plan；尚未开始实现，不自动确定经济数值或退款规则。既有D2 NOT_PROVEN和Owner／实钟／设备等边界继续分别记录。
 

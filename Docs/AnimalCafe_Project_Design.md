@@ -301,6 +301,18 @@ Phase 13 先用受控任务验证以上规则；真实顾客服务、付款、�
 
 社区补助或恢复任务可以作为正向事件，但不能以重新开始作为惩罚。
 
+### 3.8 基础经济与日报（P16，2026-11-28批准实施）
+
+- 初始0 Coins，基础Coffee固定10 Coins/杯；P16无玩家调价、成本、小费或购买升级入口。
+- 真实收银成功并建立订单时立即入账，每单一次；实际取餐成功后才计入卖出量，不在取餐时再次加钱。
+- 确认真实装修修改并清场时，未领取的已付款单全额原价退款，含Prepared/Ready；已取餐单保留收入与卖出量。只查看装修或Cancel Preview不退款。
+- Closing期间交易仍归当前营业日；真实排空进入Rest时归档。跨日保留累计金币；不以日历午夜替代P15营业边界。
+- 日报只展示“卖出多少杯、收益多少Coins”；收益=收款-退款，不称利润。简单切换历史Day，不要求领取或确认，不暂停经营。
+- 临时Blocked保留原付款与恢复流程，不新增自动取消、超时退款或假完成。P16只处理运行期账目，Save由P17、基础Offline由P18A实现。
+- Design、Implementation Plan、Testing Plan（含MT）已获Owner批准，当前实现/测试进度以Roadmap与实际证据为准，不把批准当成已完成。
+
+详见[P16 Design](superpowers/specs/2026-11-28-phase-16-economy-design.md)、[Implementation Plan](superpowers/plans/2026-11-28-phase-16-economy.md)、[Testing Plan](superpowers/specs/2026-11-28-phase-16-economy-test-plan.md)。
+
 ---
 
 ## 4. 角色与 NPC 系统
@@ -944,9 +956,8 @@ Atmosphere、家具价格和具体 Pathfinding 实现可以独立演进。Furnit
 - 付款后设备或路径长期失效时的取消、退款和替代规则
 - 普通原材料和 Merchandise 的补货方式
 - Bakery 的制作、等待与库存方式
-- 菜单配置和定价方式
-- 金币、收入、支出与升级经济
-- 当日经营报告包含哪些信息
+- 完整菜单配置、玩家定价及客流影响（P16固定Coffee价格见3.8）
+- 成本、支出与升级的经济平衡（P16初始金币、收款及装修退款规则见3.8）
 
 ### 角色与故事
 

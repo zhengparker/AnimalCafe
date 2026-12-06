@@ -6,6 +6,7 @@ using AnimalCafe.BusinessDay;
 using AnimalCafe.Core.Events;
 using AnimalCafe.Customers;
 using AnimalCafe.Decoration;
+using AnimalCafe.Economy;
 using AnimalCafe.Employees;
 using AnimalCafe.Layout;
 using AnimalCafe.Navigation;
@@ -22,13 +23,91 @@ namespace AnimalCafe.CafeLoop
         [SerializeField] private GameTimeService time;
         [SerializeField] private NavigationLayoutAdapter adapter;
         [SerializeField] private DecorationModeController decoration;
+        [SerializeField] private bool enableEconomy;
+        [SerializeField] private long initialCoins;
+        [SerializeField] private long coffeePrice=10;
         private CafeLoopService service;
+        public EconomyService Economy { get; private set; }
+        // Re-read Economy on notification. A retiring owner publishes availability with Economy == null.
+        public event Action EconomyChanged;
+        private EconomyService publishedEconomy;
+        private EconomySnapshot publishedEconomySnapshot;
+        private int publishedReportCount;
+        private bool publishingEconomy;
+        private bool economyRetirementPending;
+        private bool cleaningLayout;
         private ServiceTrafficCoordinator traffic;
         private int trafficRevision=-1;
         private long trafficEpoch;
         private BusinessDayController businessDay;
         private BusinessDayController businessDayRecorder;
         private bool admissionEnabled=true;
+        private string economyDayFailure="Economy day has not been synchronized.";
+        private bool EconomyRequired => enableEconomy || Economy!=null;
+        private string EconomyFailure => !EconomyRequired ? "" :
+            Economy==null ? "Economy ledger is unavailable." :
+            !IsBusinessDayOwner(businessDay) ? "Economy requires an active, bound Business Day." : economyDayFailure;
+        internal bool EconomyDayIsReady => string.IsNullOrEmpty(EconomyFailure);
+        internal bool IsBusinessDayOwner(BusinessDayController owner) =>
+            !destroying && owner!=null && owner.isActiveAndEnabled && ReferenceEquals(businessDay,owner) && isActiveAndEnabled;
+
+        internal bool SyncEconomyDay(BusinessDaySnapshot value)
+        {
+            if(!EconomyRequired) return true;
+            if(Economy==null || value==null)
+            {
+                economyDayFailure="Economy requires a ledger and an initialized Business Day.";
+                return false;
+            }
+            // Closing still accepts work for the open ledger day. Only P15's real Rest archives it.
+            var result=value.Phase==BusinessDayPhase.Rest
+                ? Economy.CloseDay(value.DayNumber) : Economy.BeginDay(value.DayNumber);
+            economyDayFailure=result.Succeeded ? "" : "Economy day synchronization failed: "+result.Reason;
+            return result.Succeeded;
+        }
+
+        internal void PublishEconomyChanges()
+        {
+            if(publishingEconomy || (Economy==null || cleaningLayout) && !economyRetirementPending) return;
+            publishingEconomy=true;
+            try
+            {
+                // Listeners read the committed owner. Reentrant writes are published after this dispatch.
+                while(Economy!=null || economyRetirementPending)
+                {
+                    if(economyRetirementPending)
+                    {
+                        economyRetirementPending=false;
+                        publishedEconomy=null;
+                    }
+                    else
+                    {
+                        var value=Economy.Snapshot;
+                        var reportCount=Economy.Reports.Count;
+                        if(ReferenceEquals(publishedEconomy,Economy) && publishedReportCount==reportCount &&
+                            publishedEconomySnapshot.DayNumber==value.DayNumber && publishedEconomySnapshot.Balance==value.Balance &&
+                            publishedEconomySnapshot.SoldCount==value.SoldCount && publishedEconomySnapshot.NetRevenue==value.NetRevenue) break;
+                        publishedEconomy=Economy; publishedEconomySnapshot=value; publishedReportCount=reportCount;
+                    }
+
+                    var listeners=EconomyChanged;
+                    if(listeners==null) break;
+                    foreach(Action listener in listeners.GetInvocationList())
+                    {
+                        try { listener(); }
+                        catch(Exception exception) { Debug.LogException(exception,this==null ? null : this); }
+                        // 终止状态取代通知中途的旧状态 / Retirement supersedes the remaining active dispatch.
+                        if(economyRetirementPending) break;
+                    }
+                }
+            }
+            finally
+            {
+                publishingEconomy=false;
+                if(destroying) EconomyChanged=null;
+            }
+        }
+
         public void SetAdmissionEnabled(bool enabled)
         {
             admissionEnabled=enabled;
@@ -38,18 +117,26 @@ namespace AnimalCafe.CafeLoop
         public void RegisterBusinessDay(BusinessDayController owner)
         {
             if(owner==null) throw new ArgumentNullException(nameof(owner));
+            if(EconomyRequired && !owner.IsInitializedFor(this))
+                throw new InvalidOperationException("Economy requires a Business Day initialized for this Cafe Loop.");
             if(businessDay!=null && businessDay!=owner && businessDay.isActiveAndEnabled)
                 throw new InvalidOperationException("Cafe Loop已有活动Business Day owner。");
+            if(EconomyRequired && !ReferenceEquals(businessDayRecorder,owner) &&
+                (Economy?.HasHistory==true || customers!=null && customers.Snapshot.Count>0))
+                throw new InvalidOperationException("Cannot replace the Business Day of an active economy session.");
             customers?.RegisterAdmissionPolicy(owner,owner.CanAdmitNow);
             businessDay=owner;
             businessDayRecorder=owner;
+            SetAdmissionEnabled(false);
+            if(EconomyRequired && IsBusinessDayOwner(owner)) SyncEconomyDay(owner.Snapshot);
             SetAdmissionEnabled(owner.CanAdmitNow());
+            PublishEconomyChanges();
         }
         public void UnregisterBusinessDay(BusinessDayController owner)
         {
             if(!ReferenceEquals(businessDay,owner)) return;
             customers?.UnregisterAdmissionPolicy(owner);
-            businessDay=null; admissionEnabled=false;
+            businessDay=null; SetAdmissionEnabled(false);
         }
         internal void ReleaseBusinessDayRecorder(BusinessDayController owner)
         {
@@ -75,6 +162,7 @@ namespace AnimalCafe.CafeLoop
         {
             var paused=time!=null && time.CurrentSpeed==GameSpeed.Paused;
             var available=!destroying && !held && isActiveAndEnabled && service!=null &&
+                EconomyDayIsReady &&
                 customers!=null && customers.isActiveAndEnabled && employees!=null && employees.isActiveAndEnabled &&
                 cups!=null && cups.isActiveAndEnabled && time!=null && time.isActiveAndEnabled &&
                 adapter!=null && adapter.isActiveAndEnabled && adapter.World!=null && adapter.World.isActiveAndEnabled &&
@@ -111,6 +199,7 @@ namespace AnimalCafe.CafeLoop
             if(decoration!=null && decoration.IsOpen) return "Decoration / 装修中";
             if(layoutPending || !string.IsNullOrEmpty(lifecycleFailure)) return Snapshot.Status+" "+lifecycleFailure;
             if(held || !isActiveAndEnabled) return "Held / 协调器暂停";
+            if(!EconomyDayIsReady) return "Blocked / "+EconomyFailure;
             if(time==null) return "GameTime unavailable";
             if(time.IsResumeBlocked) return "Blocked / "+time.ResumeBlockReason;
             if(time.CurrentSpeed==GameSpeed.Paused) return "Paused / 玩家暂停";
@@ -130,26 +219,30 @@ namespace AnimalCafe.CafeLoop
             get
             {
                 var value=service?.Snapshot ?? new CafeLoopSnapshot("unconfigured",1);
+                var failure=string.IsNullOrEmpty(lifecycleFailure) ? EconomyFailure : lifecycleFailure;
                 return new CafeLoopSnapshot(value.SessionId,value.Epoch,value.Orders,value.PaidVisitIds,
                     value.CollectedExitVisitIds,value.Delivery,Visits,value.Employees,
                     layoutPending?"装修清场验证中 / Validating changed layout":held?"Held":comboReady?value.Status:readinessReason,
-                    string.IsNullOrEmpty(lifecycleFailure)?value.Failure:lifecycleFailure);
+                    string.IsNullOrEmpty(failure)?value.Failure:failure);
             }
         }
         public void Configure(CustomerFlowController customers, EmployeeFlowController employees, PickupCupDisplay cups,
             GameTimeService time, NavigationLayoutAdapter adapter, DecorationModeController decoration)
         {
+            if(destroying) throw new InvalidOperationException("Cannot configure a retiring cafe loop.");
             if(service!=null && this.customers==customers && this.employees==employees && this.cups==cups &&
                 this.time==time && this.adapter==adapter && this.decoration==decoration) { Wire(); return; }
-            if(service!=null && (this.customers?.Snapshot.Count>0 || service.Snapshot.Orders.Count>0))
+            if(service!=null && (this.customers?.Snapshot.Count>0 || service.Snapshot.Orders.Count>0 || Economy?.HasHistory==true))
                 throw new InvalidOperationException("Cannot replace an active cafe session.");
+            if(enableEconomy && Economy==null) Economy=new EconomyService(new EconomySettings(initialCoins,coffeePrice));
             Unwire();traffic?.Close();traffic=null; service?.Dispose();
             this.customers=customers; this.employees=employees; this.cups=cups; this.time=time;
             this.adapter=adapter; this.decoration=decoration; pickupId=null; pickupRevision=-1;
             leaseActor=null; comboReady=false; held=false;
             pickupWaitReason=""; pickupWaitVisit=null; observedEvents.Clear(); latestTokens.Clear();
             if(time!=null && time.CurrentSpeed!=GameSpeed.Paused) lastRunningSpeed=time.CurrentSpeed;
-            service=new CafeLoopService(Guid.NewGuid().ToString("N"),this); Wire();
+            service=new CafeLoopService(Guid.NewGuid().ToString("N"),this,Economy); Wire();
+            PublishEconomyChanges();
         }
         private Func<string,CafeOrderKey,GameObject> collectionRecoveryProvider;
         private GameObject ReadReadyCollectionCup(string visitId,CafeOrderKey key)
@@ -183,6 +276,11 @@ namespace AnimalCafe.CafeLoop
         }
         private void Unwire()
         {
+            if(businessDay!=null)
+            {
+                customers?.UnregisterAdmissionPolicy(businessDay);
+                customers?.SetIntegratedAdmissionAllowed(false);
+            }
             customers?.ClearCollectionRecoveryCupProvider(collectionRecoveryProvider);
             if(decoration!=null) decoration.ChangedLayoutExitPreparing-=OnChangedLayoutExitPreparing;
             GameEventBus.GameSpeedChanged-=OnGameSpeedChanged;
@@ -243,6 +341,7 @@ namespace AnimalCafe.CafeLoop
             {
                 // 既有Cafe Loop是唯一driver，现实截止必须在任何业务推进之前观察。
                 businessDay?.BeforeService();
+                if(destroying) return; // A synchronous economy listener can retire the owner.
                 CompleteLayoutLifecycle();
                 if(layoutPending) { service.Tick(0); customers?.AcknowledgeExitSnapshots(); SnapshotChanged?.Invoke(Snapshot); return; }
                 ReleaseDepartedDeliveryLease();
@@ -269,7 +368,11 @@ namespace AnimalCafe.CafeLoop
                 {
                     businessDay?.AfterService(GetDrainSnapshot());
                 }
-                finally { stepping=false; }
+                finally
+                {
+                    stepping=false;
+                    PublishEconomyChanges();
+                }
             }
         }
         public BusinessDayDrainResult GetDrainSnapshot()
@@ -277,6 +380,8 @@ namespace AnimalCafe.CafeLoop
             // 不使用CanProgress：Pause只停止Scene推进，不会抹去已排空的真实证据。
             if(destroying || held || !isActiveAndEnabled || service==null)
                 return new BusinessDayDrainResult(false,"经营owner不可用 / Cafe owner unavailable");
+            if(!EconomyDayIsReady)
+                return new BusinessDayDrainResult(false,EconomyFailure);
             if(layoutPending || layoutFailed || !string.IsNullOrEmpty(lifecycleFailure) ||
                 decoration==null || !decoration.isActiveAndEnabled || decoration.IsOpen ||
                 adapter==null || !adapter.isActiveAndEnabled || adapter.World==null || !adapter.World.isActiveAndEnabled ||
@@ -329,7 +434,7 @@ namespace AnimalCafe.CafeLoop
         }
         public void ResumeBlockedFlow()
         {
-            if(layoutPending || destroying || !isActiveAndEnabled || time==null || time.CurrentSpeed==GameSpeed.Paused ||
+            if(!EconomyDayIsReady || layoutPending || destroying || !isActiveAndEnabled || time==null || time.CurrentSpeed==GameSpeed.Paused ||
                 time.IsResumeBlocked || decoration!=null && decoration.IsOpen || adapter==null || !adapter.World.LayoutAvailable) return;
             held=false;
             customers?.ResumeBlockedVisits(); employees?.ResumeIntegratedEmployees(); UpdateCombo();
@@ -355,7 +460,7 @@ namespace AnimalCafe.CafeLoop
             var id=EmployeeId(role);
             return adapter?.World?.RegisteredActors.FirstOrDefault(a=>a!=null && a.ActorId==id && a.isActiveAndEnabled);
         }
-        public bool CanProgress => BaseGate && comboReady;
+        public bool CanProgress => BaseGate && comboReady && EconomyDayIsReady;
         public IReadOnlyList<CafeVisitSnapshot> Visits => customers?.CafeSnapshot ?? Array.Empty<CafeVisitSnapshot>();
         public bool IsEmployeeIdle(EmployeeRole role) => CanProgress && employees.Snapshot.Any(e=>e.Role==role && e.State==EmployeeState.Idle) && Actor(role)!=null;
         public string EmployeeId(EmployeeRole role) => employees?.Snapshot.FirstOrDefault(e=>e.Role==role).ActorId;
@@ -476,11 +581,27 @@ namespace AnimalCafe.CafeLoop
         }
         private void OnDestroy()
         {
-            if(businessDay!=null) customers?.UnregisterAdmissionPolicy(businessDay);
-            businessDay=null;
-            businessDayRecorder=null;
-            destroying=true; Unwire();traffic?.Close();traffic=null; service?.Dispose(); service=null;
-            layoutBlock?.Dispose(); layoutBlock=null;
+            destroying=true;
+            var hadEconomy=Economy!=null;
+            Economy=null;
+            try
+            {
+                if(businessDay!=null) customers?.UnregisterAdmissionPolicy(businessDay);
+                businessDay=null;
+                businessDayRecorder=null;
+                Unwire();traffic?.Close();traffic=null; service?.Dispose(); service=null;
+                layoutBlock?.Dispose(); layoutBlock=null;
+            }
+            finally
+            {
+                // 仅撤下 owner 的 ledger 引用 / Notify availability without changing ledger facts.
+                if(hadEconomy)
+                {
+                    economyRetirementPending=true;
+                    PublishEconomyChanges();
+                }
+                else EconomyChanged=null;
+            }
         }
         private void OnGameSpeedChanged(GameSpeedChangedEvent value)
         {
@@ -490,12 +611,14 @@ namespace AnimalCafe.CafeLoop
         private void OnChangedLayoutExitPreparing(long version)
         {
             if(destroying || service==null || version<=preparingVersion) return;
-            LatchCanonicalCollections(); // Preserve any real coalesced collection before the old order epoch is cleared.
-            // Acquire synchronously publishes availability; the local gate must exist first.
-            layoutPending=true; cleanupVerified=false; layoutFailed=false; preparingVersion=version;
-            traffic?.Close();
+            var outerCleanup=cleaningLayout;
+            cleaningLayout=true;
             try
             {
+                LatchCanonicalCollections(); // Preserve any real coalesced collection before the old order epoch is cleared.
+                // Acquire synchronously publishes availability; the local gate must exist first.
+                layoutPending=true; cleanupVerified=false; layoutFailed=false; preparingVersion=version;
+                traffic?.Close();
                 // 必须先记账，再触发同步resume listener与旧epoch清场；disabled recorder仍属原Service。
                 if(businessDayRecorder!=null) businessDayRecorder.RecordLayoutInterruption(version);
                 else if(customers!=null && customers.RequiresAdmissionPolicy)
@@ -529,6 +652,12 @@ namespace AnimalCafe.CafeLoop
             }
             catch(Exception exception)
             { layoutFailed=true; lifecycleFailure="装修清场失败 / Cafe cleanup failed: "+exception.Message; }
+            finally
+            {
+                // Cup projection can reenter Configure before the rest of the scene has been cleaned up.
+                cleaningLayout=outerCleanup;
+                PublishEconomyChanges();
+            }
         }
         private void CompleteLayoutLifecycle()
         {

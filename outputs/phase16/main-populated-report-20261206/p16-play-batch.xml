@@ -1,0 +1,536 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="52" result="Passed" total="52" passed="52" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-06 05:40:44Z" end-time="2026-12-06 05:42:59Z" duration="135.7016246">
+  <test-suite type="TestSuite" id="2915" name="AnimalCafe" fullname="AnimalCafe" runstate="Runnable" testcasecount="1720" result="Passed" start-time="2026-12-06 05:40:44Z" end-time="2026-12-06 05:42:59Z" duration="135.701625" total="52" passed="52" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="2010" name="AnimalCafe.EditorSceneLoading.PlayModeTests.dll" fullname="E:/Unity/Project/AnimalCafe/.worktrees/phase-16-economy/Library/ScriptAssemblies/AnimalCafe.EditorSceneLoading.PlayModeTests.dll" runstate="Runnable" testcasecount="932" result="Passed" start-time="2026-12-06 05:40:44Z" end-time="2026-12-06 05:42:59Z" duration="135.364692" total="52" passed="52" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="1807344" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="2011" name="AnimalCafe" fullname="AnimalCafe" runstate="Runnable" testcasecount="932" result="Passed" start-time="2026-12-06 05:40:44Z" end-time="2026-12-06 05:42:59Z" duration="135.222279" total="52" passed="52" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="2012" name="Tests" fullname="AnimalCafe.Tests" runstate="Runnable" testcasecount="932" result="Passed" start-time="2026-12-06 05:40:44Z" end-time="2026-12-06 05:42:59Z" duration="135.033717" total="52" passed="52" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="2013" name="PlayMode" fullname="AnimalCafe.Tests.PlayMode" runstate="Runnable" testcasecount="932" result="Passed" start-time="2026-12-06 05:40:44Z" end-time="2026-12-06 05:42:59Z" duration="134.868170" total="52" passed="52" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="2014" name="Phase16" fullname="AnimalCafe.Tests.PlayMode.Phase16" runstate="Runnable" testcasecount="52" result="Passed" start-time="2026-12-06 05:40:44Z" end-time="2026-12-06 05:42:59Z" duration="134.744361" total="52" passed="52" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1058" name="EconomyInstalledSceneTests" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyInstalledSceneTests" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyInstalledSceneTests" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-12-06 05:40:45Z" end-time="2026-12-06 05:42:30Z" duration="105.579274" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1067" name="AcceptanceBlocksAndExplicitlyResumesOriginalDelivery" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyInstalledSceneTests.AcceptanceBlocksAndExplicitlyResumesOriginalDelivery" methodname="AcceptanceBlocksAndExplicitlyResumesOriginalDelivery" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyInstalledSceneTests" runstate="Runnable" seed="2092694817" result="Passed" start-time="2026-12-06 05:40:45Z" end-time="2026-12-06 05:41:10Z" duration="24.935951" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[P14 tool] P14 fixture validated: separate
+NATIVE_ADMISSION_PREP sameAnchor=True sameEntry=True fullKey=032a53c7a6354d259ad75216f1282130/e1/4ee7bd5e81f84cdcb9bced9f71c74ec6-00000001/counter-admission/g5/r1/4ee7bd5e81f84cdcb9bced9f71c74ec6-00000001 firstFrame=24 waited=1 initialSequence=0 firstPositiveSequence=3 sequenceTransitions=1 queries=1 acquired=0 unbornCanonicalAndNativeAbsent=True olderProgressAllowed=True
+]]></output>
+                </test-case>
+                <test-case id="1066" name="AcceptancePausesAfterCollectionBeforeExit" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyInstalledSceneTests.AcceptancePausesAfterCollectionBeforeExit" methodname="AcceptancePausesAfterCollectionBeforeExit" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyInstalledSceneTests" runstate="Runnable" seed="1744899023" result="Passed" start-time="2026-12-06 05:41:10Z" end-time="2026-12-06 05:41:21Z" duration="11.042050" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[P14 tool] P14 fixture validated: separate
+NATIVE_ADMISSION_PREP sameAnchor=True sameEntry=True fullKey=d7552f6f1a39415c97ef38eb1fbaa035/e1/2e880e5c496d4e69be0ef1b7be480435-00000001/counter-admission/g5/r1/2e880e5c496d4e69be0ef1b7be480435-00000001 firstFrame=748 waited=1 initialSequence=0 firstPositiveSequence=3 sequenceTransitions=1 queries=1 acquired=0 unbornCanonicalAndNativeAbsent=True olderProgressAllowed=True
+]]></output>
+                </test-case>
+                <test-case id="1064" name="AcceptancePausesAtPrepared" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyInstalledSceneTests.AcceptancePausesAtPrepared" methodname="AcceptancePausesAtPrepared" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyInstalledSceneTests" runstate="Runnable" seed="187423417" result="Passed" start-time="2026-12-06 05:41:21Z" end-time="2026-12-06 05:41:33Z" duration="12.069848" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[P14 tool] P14 fixture validated: separate
+NATIVE_ADMISSION_PREP sameAnchor=True sameEntry=True fullKey=41e48c088f184992945d0890eaf8b67f/e1/e51e13db115548b7a41ef97d78b246a3-00000001/counter-admission/g5/r1/e51e13db115548b7a41ef97d78b246a3-00000001 firstFrame=1467 waited=1 initialSequence=0 firstPositiveSequence=3 sequenceTransitions=1 queries=1 acquired=0 unbornCanonicalAndNativeAbsent=True olderProgressAllowed=True
+]]></output>
+                </test-case>
+                <test-case id="1065" name="AcceptancePausesAtReady" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyInstalledSceneTests.AcceptancePausesAtReady" methodname="AcceptancePausesAtReady" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyInstalledSceneTests" runstate="Runnable" seed="105736366" result="Passed" start-time="2026-12-06 05:41:33Z" end-time="2026-12-06 05:41:45Z" duration="12.328291" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[P14 tool] P14 fixture validated: separate
+NATIVE_ADMISSION_PREP sameAnchor=True sameEntry=True fullKey=40faf2d4910b49b48d38da91a605710b/e1/d1b427b04dd64114a2e9d76aba332110-00000001/counter-admission/g5/r1/d1b427b04dd64114a2e9d76aba332110-00000001 firstFrame=1965 waited=1 initialSequence=0 firstPositiveSequence=3 sequenceTransitions=1 queries=1 acquired=0 unbornCanonicalAndNativeAbsent=True olderProgressAllowed=True
+]]></output>
+                </test-case>
+                <test-case id="1063" name="AcceptancePausesAtWorking" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyInstalledSceneTests.AcceptancePausesAtWorking" methodname="AcceptancePausesAtWorking" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyInstalledSceneTests" runstate="Runnable" seed="1452210835" result="Passed" start-time="2026-12-06 05:41:45Z" end-time="2026-12-06 05:41:55Z" duration="9.918135" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[P14 tool] P14 fixture validated: separate
+NATIVE_ADMISSION_PREP sameAnchor=True sameEntry=True fullKey=f8a6dc76f1054550ad864f1926be6aae/e1/64c58f1b7b014b209459d323b1d6c87a-00000001/counter-admission/g5/r1/64c58f1b7b014b209459d323b1d6c87a-00000001 firstFrame=2576 waited=1 initialSequence=0 firstPositiveSequence=3 sequenceTransitions=1 queries=1 acquired=0 unbornCanonicalAndNativeAbsent=True olderProgressAllowed=True
+]]></output>
+                </test-case>
+                <test-case id="1069" name="AcceptanceRejectsLaterEpochAfterRealRefund" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyInstalledSceneTests.AcceptanceRejectsLaterEpochAfterRealRefund" methodname="AcceptanceRejectsLaterEpochAfterRealRefund" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyInstalledSceneTests" runstate="Runnable" seed="1462073232" result="Passed" start-time="2026-12-06 05:41:55Z" end-time="2026-12-06 05:42:08Z" duration="13.378784" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[P14 tool] P14 fixture validated: separate
+NATIVE_ADMISSION_PREP sameAnchor=True sameEntry=True fullKey=eafdfb1f850343b7b1519ef33520dff6/e1/8401d0043eb44bcdbd0c599e01391e4a-00000001/counter-admission/g5/r1/8401d0043eb44bcdbd0c599e01391e4a-00000001 firstFrame=2893 waited=1 initialSequence=0 firstPositiveSequence=3 sequenceTransitions=1 queries=1 acquired=0 unbornCanonicalAndNativeAbsent=True olderProgressAllowed=True
+]]></output>
+                </test-case>
+                <test-case id="1070" name="AcceptanceReleasesControlsWhenPendingOwnerIsDisabled" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyInstalledSceneTests.AcceptanceReleasesControlsWhenPendingOwnerIsDisabled" methodname="AcceptanceReleasesControlsWhenPendingOwnerIsDisabled" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyInstalledSceneTests" runstate="Runnable" seed="1620082998" result="Passed" start-time="2026-12-06 05:42:08Z" end-time="2026-12-06 05:42:12Z" duration="3.813370" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[P14 tool] P14 fixture validated: separate
+]]></output>
+                </test-case>
+                <test-case id="1072" name="AcceptanceSamePathReloadInvalidatesOriginalObservation" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyInstalledSceneTests.AcceptanceSamePathReloadInvalidatesOriginalObservation" methodname="AcceptanceSamePathReloadInvalidatesOriginalObservation" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyInstalledSceneTests" runstate="Runnable" seed="533169712" result="Passed" start-time="2026-12-06 05:42:12Z" end-time="2026-12-06 05:42:17Z" duration="4.741631" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[P14 tool] P14 fixture validated: separate
+[P14 tool] P14 fixture validated: separate
+]]></output>
+                </test-case>
+                <test-case id="1071" name="AcceptanceSceneSwitchWithDestroyedOwnerPreservesPlayersNewPause" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyInstalledSceneTests.AcceptanceSceneSwitchWithDestroyedOwnerPreservesPlayersNewPause" methodname="AcceptanceSceneSwitchWithDestroyedOwnerPreservesPlayersNewPause" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyInstalledSceneTests" runstate="Runnable" seed="910756388" result="Passed" start-time="2026-12-06 05:42:17Z" end-time="2026-12-06 05:42:20Z" duration="3.127457" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[P14 tool] P14 fixture validated: separate
+NATIVE_ADMISSION_PREP sameAnchor=True sameEntry=True fullKey=1a7a8096954f48ecbd852e46e538c488/e1/c4281ce87705480e909080ab868cefac-00000001/counter-admission/g5/r1/c4281ce87705480e909080ab868cefac-00000001 firstFrame=3532 waited=1 initialSequence=0 firstPositiveSequence=3 sequenceTransitions=1 queries=1 acquired=0 unbornCanonicalAndNativeAbsent=True olderProgressAllowed=True
+]]></output>
+                </test-case>
+                <test-case id="1060" name="MainRealSalesArchiveAcrossFormalDaysAndNavigateInBothSizes" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyInstalledSceneTests.MainRealSalesArchiveAcrossFormalDaysAndNavigateInBothSizes" methodname="MainRealSalesArchiveAcrossFormalDaysAndNavigateInBothSizes" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyInstalledSceneTests" runstate="Runnable" seed="400038264" result="Passed" start-time="2026-12-06 05:42:20Z" end-time="2026-12-06 05:42:27Z" duration="7.119520" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[NATIVE_ADMISSION_PREP sameAnchor=True sameEntry=True fullKey=9a76f835064c44a0b9089bc1da4e2319/e1/a2150a01698f4417925768e1e4d919bc-00000001/counter-admission/g5/r1/a2150a01698f4417925768e1e4d919bc-00000001 firstFrame=3855 waited=1 initialSequence=0 firstPositiveSequence=3 sequenceTransitions=1 queries=1 acquired=0 unbornCanonicalAndNativeAbsent=True olderProgressAllowed=True
+MAIN_ARCHIVE Day 1: sold=1, revenue=10, balance=10, realDrain=True
+NATIVE_ADMISSION_PREP sameAnchor=True sameEntry=True fullKey=9a76f835064c44a0b9089bc1da4e2319/e1/a2150a01698f4417925768e1e4d919bc-00000002/counter-admission/g11/r1/a2150a01698f4417925768e1e4d919bc-00000002 firstFrame=4830 waited=1 initialSequence=0 firstPositiveSequence=9 sequenceTransitions=1 queries=1 acquired=0 unbornCanonicalAndNativeAbsent=True olderProgressAllowed=True
+NATIVE_ADMISSION_PREP sameAnchor=True sameEntry=True fullKey=9a76f835064c44a0b9089bc1da4e2319/e1/a2150a01698f4417925768e1e4d919bc-00000003/counter-admission/g17/r1/a2150a01698f4417925768e1e4d919bc-00000003 firstFrame=5781 waited=1 initialSequence=0 firstPositiveSequence=15 sequenceTransitions=1 queries=1 acquired=0 unbornCanonicalAndNativeAbsent=True olderProgressAllowed=True
+MAIN_ARCHIVE Day 2: sold=2, revenue=20, balance=30, realDrain=True
+MAIN_UI 960x540: Day 2, sold=2, revenue=20, balance=30 Coins
+MAIN_UI 960x540: Day 1, sold=1, revenue=10, balance=30 Coins
+MAIN_UI 960x540: Day 2, sold=2, revenue=20, balance=30 Coins
+MAIN_UI 960x540: Day 2, sold=2, revenue=20, balance=30 Coins
+MAIN_UI 540x960: Day 2, sold=2, revenue=20, balance=30 Coins
+MAIN_UI 540x960: Day 1, sold=1, revenue=10, balance=30 Coins
+MAIN_UI 540x960: Day 2, sold=2, revenue=20, balance=30 Coins
+MAIN_UI 540x960: Day 2, sold=2, revenue=20, balance=30 Coins
+]]></output>
+                </test-case>
+                <test-case id="1059" name="MainRejectsUnreadyThenShowsActualCoffeePayment" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyInstalledSceneTests.MainRejectsUnreadyThenShowsActualCoffeePayment" methodname="MainRejectsUnreadyThenShowsActualCoffeePayment" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyInstalledSceneTests" runstate="Runnable" seed="1000479902" result="Passed" start-time="2026-12-06 05:42:27Z" end-time="2026-12-06 05:42:28Z" duration="0.882172" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[NATIVE_ADMISSION_PREP sameAnchor=True sameEntry=True fullKey=17b6f2aec95f49cea2543d975aa36e60/e1/1765df42622d4e59b1a92ef651652e23-00000001/counter-admission/g5/r1/1765df42622d4e59b1a92ef651652e23-00000001 firstFrame=6769 waited=1 initialSequence=0 firstPositiveSequence=3 sequenceTransitions=1 queries=1 acquired=0 unbornCanonicalAndNativeAbsent=True olderProgressAllowed=True
+]]></output>
+                </test-case>
+                <test-case id="1061" name="MainReportFitsPortraitAndLandscape" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyInstalledSceneTests.MainReportFitsPortraitAndLandscape" methodname="MainReportFitsPortraitAndLandscape" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyInstalledSceneTests" runstate="Runnable" seed="912600059" result="Passed" start-time="2026-12-06 05:42:28Z" end-time="2026-12-06 05:42:28Z" duration="0.416759" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1068" name="ReleasingBlockedControlsIdentifiesTheManualRecoveryRoute" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyInstalledSceneTests.ReleasingBlockedControlsIdentifiesTheManualRecoveryRoute" methodname="ReleasingBlockedControlsIdentifiesTheManualRecoveryRoute" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyInstalledSceneTests" runstate="Runnable" seed="51649730" result="Passed" start-time="2026-12-06 05:42:28Z" end-time="2026-12-06 05:42:30Z" duration="1.263180" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[P14 tool] P14 fixture validated: separate
+NATIVE_ADMISSION_PREP sameAnchor=True sameEntry=True fullKey=2e2454f572584279841e04afd71a43a6/e1/42c9181192a8430eb1edbd1abc260ce0-00000001/counter-admission/g5/r1/42c9181192a8430eb1edbd1abc260ce0-00000001 firstFrame=7136 waited=1 initialSequence=0 firstPositiveSequence=3 sequenceTransitions=1 queries=1 acquired=0 unbornCanonicalAndNativeAbsent=True olderProgressAllowed=True
+[P14 tool] Blocked flow resume requested; inspect the current snapshot for remaining gates
+]]></output>
+                </test-case>
+                <test-case id="1062" name="ValidationReportFitsPortraitAndLandscape" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyInstalledSceneTests.ValidationReportFitsPortraitAndLandscape" methodname="ValidationReportFitsPortraitAndLandscape" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyInstalledSceneTests" runstate="Runnable" seed="1390866173" result="Passed" start-time="2026-12-06 05:42:30Z" end-time="2026-12-06 05:42:30Z" duration="0.407001" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[P14 tool] P14 fixture validated: separate
+]]></output>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1073" name="EconomyIntegrationTests" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyIntegrationTests" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyIntegrationTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-12-06 05:42:30Z" end-time="2026-12-06 05:42:41Z" duration="11.162179" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1080" name="BlockedBaristaKeepsPaymentAndRealRecoverySellsExactlyOnce" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyIntegrationTests.BlockedBaristaKeepsPaymentAndRealRecoverySellsExactlyOnce" methodname="BlockedBaristaKeepsPaymentAndRealRecoverySellsExactlyOnce" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyIntegrationTests" runstate="Runnable" seed="278565616" result="Passed" start-time="2026-12-06 05:42:30Z" end-time="2026-12-06 05:42:32Z" duration="1.604223" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[NATIVE_ADMISSION_PREP sameAnchor=True sameEntry=True fullKey=512ec338762c455189e5bee02a3f9487/e1/c69e4a0f8fc94bbf981108f63c52b31e-00000001/counter-admission/g5/r3/c69e4a0f8fc94bbf981108f63c52b31e-00000001 firstFrame=7907 waited=1 initialSequence=0 firstPositiveSequence=3 sequenceTransitions=1 queries=1 acquired=0 unbornCanonicalAndNativeAbsent=True olderProgressAllowed=True
+]]></output>
+                </test-case>
+                <test-case id="1079" name="ChangedDecorationPreservesCollectedActorCupAndCapacityUntilActualExit" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyIntegrationTests.ChangedDecorationPreservesCollectedActorCupAndCapacityUntilActualExit" methodname="ChangedDecorationPreservesCollectedActorCupAndCapacityUntilActualExit" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyIntegrationTests" runstate="Runnable" seed="931303373" result="Passed" start-time="2026-12-06 05:42:32Z" end-time="2026-12-06 05:42:33Z" duration="1.540499" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[NATIVE_ADMISSION_PREP sameAnchor=True sameEntry=True fullKey=87be63892ddd4ddbb1d891e395bb97f8/e1/fa73612a965e49bb9d71ad5bef018879-00000001/counter-admission/g5/r3/fa73612a965e49bb9d71ad5bef018879-00000001 firstFrame=9143 waited=1 initialSequence=0 firstPositiveSequence=3 sequenceTransitions=1 queries=1 acquired=0 unbornCanonicalAndNativeAbsent=True olderProgressAllowed=True
+]]></output>
+                </test-case>
+                <test-case id="1075" name="ChangedDecorationRefundsActualPreparedOrder" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyIntegrationTests.ChangedDecorationRefundsActualPreparedOrder" methodname="ChangedDecorationRefundsActualPreparedOrder" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyIntegrationTests" runstate="Runnable" seed="1162015263" result="Passed" start-time="2026-12-06 05:42:33Z" end-time="2026-12-06 05:42:35Z" duration="1.352228" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[NATIVE_ADMISSION_PREP sameAnchor=True sameEntry=True fullKey=a876085d10ac43cd915f1e2928ed8f3d/e1/089527cce0d94c70bc16ee7ee93b25ae-00000001/counter-admission/g5/r3/089527cce0d94c70bc16ee7ee93b25ae-00000001 firstFrame=10210 waited=1 initialSequence=0 firstPositiveSequence=3 sequenceTransitions=1 queries=1 acquired=0 unbornCanonicalAndNativeAbsent=True olderProgressAllowed=True
+Before Done: Prepared, Preparing, balance 10, no collection.
+NATIVE_ADMISSION_PREP sameAnchor=True sameEntry=True fullKey=a876085d10ac43cd915f1e2928ed8f3d/e2/089527cce0d94c70bc16ee7ee93b25ae-00000002/counter-admission/g5/r4/089527cce0d94c70bc16ee7ee93b25ae-00000002 firstFrame=10775 waited=1 initialSequence=0 firstPositiveSequence=3 sequenceTransitions=1 queries=1 acquired=0 unbornCanonicalAndNativeAbsent=True olderProgressAllowed=True
+]]></output>
+                </test-case>
+                <test-case id="1076" name="ChangedDecorationRefundsActualReadyOrder" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyIntegrationTests.ChangedDecorationRefundsActualReadyOrder" methodname="ChangedDecorationRefundsActualReadyOrder" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyIntegrationTests" runstate="Runnable" seed="916073638" result="Passed" start-time="2026-12-06 05:42:35Z" end-time="2026-12-06 05:42:36Z" duration="1.509529" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[NATIVE_ADMISSION_PREP sameAnchor=True sameEntry=True fullKey=c5f19cc5a66145dab1d738c26c44e909/e1/ef390cc3960d4af6b5e03e765613ff9a-00000001/counter-admission/g5/r3/ef390cc3960d4af6b5e03e765613ff9a-00000001 firstFrame=10970 waited=1 initialSequence=0 firstPositiveSequence=3 sequenceTransitions=1 queries=1 acquired=0 unbornCanonicalAndNativeAbsent=True olderProgressAllowed=True
+Before Done: Delivered, ReadyForPickup, balance 10, no collection.
+NATIVE_ADMISSION_PREP sameAnchor=True sameEntry=True fullKey=c5f19cc5a66145dab1d738c26c44e909/e2/ef390cc3960d4af6b5e03e765613ff9a-00000002/counter-admission/g5/r4/ef390cc3960d4af6b5e03e765613ff9a-00000002 firstFrame=11727 waited=1 initialSequence=0 firstPositiveSequence=3 sequenceTransitions=1 queries=1 acquired=0 unbornCanonicalAndNativeAbsent=True olderProgressAllowed=True
+]]></output>
+                </test-case>
+                <test-case id="1074" name="ChangedDecorationRefundsActualWorkingOrder" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyIntegrationTests.ChangedDecorationRefundsActualWorkingOrder" methodname="ChangedDecorationRefundsActualWorkingOrder" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyIntegrationTests" runstate="Runnable" seed="1505806951" result="Passed" start-time="2026-12-06 05:42:36Z" end-time="2026-12-06 05:42:37Z" duration="1.047556" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[NATIVE_ADMISSION_PREP sameAnchor=True sameEntry=True fullKey=f2946f4405b842b8a749a07062a2b38e/e1/6a006cdd42c145cc880a8366cfbabba3-00000001/counter-admission/g5/r3/6a006cdd42c145cc880a8366cfbabba3-00000001 firstFrame=11922 waited=1 initialSequence=0 firstPositiveSequence=3 sequenceTransitions=1 queries=1 acquired=0 unbornCanonicalAndNativeAbsent=True olderProgressAllowed=True
+Before Done: Working, Preparing, balance 10, no collection.
+NATIVE_ADMISSION_PREP sameAnchor=True sameEntry=True fullKey=f2946f4405b842b8a749a07062a2b38e/e2/6a006cdd42c145cc880a8366cfbabba3-00000002/counter-admission/g5/r4/6a006cdd42c145cc880a8366cfbabba3-00000002 firstFrame=12214 waited=1 initialSequence=0 firstPositiveSequence=3 sequenceTransitions=1 queries=1 acquired=0 unbornCanonicalAndNativeAbsent=True olderProgressAllowed=True
+]]></output>
+                </test-case>
+                <test-case id="1077" name="RealPaymentCollectionAndExitKeepOneSale" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyIntegrationTests.RealPaymentCollectionAndExitKeepOneSale" methodname="RealPaymentCollectionAndExitKeepOneSale" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyIntegrationTests" runstate="Runnable" seed="44115746" result="Passed" start-time="2026-12-06 05:42:37Z" end-time="2026-12-06 05:42:39Z" duration="1.496334" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[NATIVE_ADMISSION_PREP sameAnchor=True sameEntry=True fullKey=24e46888e28949b3a99b6effdc784921/e1/cc1bda1eff8d4d9ca0cd9be3b966fd10-00000001/counter-admission/g5/r3/cc1bda1eff8d4d9ca0cd9be3b966fd10-00000001 firstFrame=12409 waited=1 initialSequence=0 firstPositiveSequence=3 sequenceTransitions=1 queries=1 acquired=0 unbornCanonicalAndNativeAbsent=True olderProgressAllowed=True
+]]></output>
+                </test-case>
+                <test-case id="1081" name="RejectedRefundLeavesRealSceneOrdersAndActorsBehindResumeGate" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyIntegrationTests.RejectedRefundLeavesRealSceneOrdersAndActorsBehindResumeGate" methodname="RejectedRefundLeavesRealSceneOrdersAndActorsBehindResumeGate" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyIntegrationTests" runstate="Runnable" seed="1669607815" result="Passed" start-time="2026-12-06 05:42:39Z" end-time="2026-12-06 05:42:40Z" duration="1.088323" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[NATIVE_ADMISSION_PREP sameAnchor=True sameEntry=True fullKey=ede7ba01b09d4b1b85e11c4e47c260ef/e1/2184adf9e7ec4c009e691c7c3c8fe9cf-00000001/counter-admission/g5/r3/2184adf9e7ec4c009e691c7c3c8fe9cf-00000001 firstFrame=13489 waited=1 initialSequence=0 firstPositiveSequence=3 sequenceTransitions=1 queries=1 acquired=0 unbornCanonicalAndNativeAbsent=True olderProgressAllowed=True
+]]></output>
+                </test-case>
+                <test-case id="1078" name="ViewOnlyAndCancelledPreviewKeepTheOriginalPaidReadyOrder" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyIntegrationTests.ViewOnlyAndCancelledPreviewKeepTheOriginalPaidReadyOrder" methodname="ViewOnlyAndCancelledPreviewKeepTheOriginalPaidReadyOrder" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyIntegrationTests" runstate="Runnable" seed="1670476583" result="Passed" start-time="2026-12-06 05:42:40Z" end-time="2026-12-06 05:42:41Z" duration="1.520970" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[NATIVE_ADMISSION_PREP sameAnchor=True sameEntry=True fullKey=178615bee50547559b439b68098098c0/e1/c9ef428bf1b5405dbea711f5aea49480-00000001/counter-admission/g5/r3/c9ef428bf1b5405dbea711f5aea49480-00000001 firstFrame=14154 waited=1 initialSequence=0 firstPositiveSequence=3 sequenceTransitions=1 queries=1 acquired=0 unbornCanonicalAndNativeAbsent=True olderProgressAllowed=True
+]]></output>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1082" name="EconomyLifecycleTests" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyLifecycleTests" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyLifecycleTests" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-12-06 05:42:41Z" end-time="2026-12-06 05:42:52Z" duration="10.393986" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1083" name="BoundBusinessDayOpensTheLedgerBeforeAdmission" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyLifecycleTests.BoundBusinessDayOpensTheLedgerBeforeAdmission" methodname="BoundBusinessDayOpensTheLedgerBeforeAdmission" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyLifecycleTests" runstate="Runnable" seed="693563314" result="Passed" start-time="2026-12-06 05:42:41Z" end-time="2026-12-06 05:42:42Z" duration="0.366724" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1084" name="BusinessDayCanBindBeforeCafeConfigurationAndCannotBindAcrossCafes" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyLifecycleTests.BusinessDayCanBindBeforeCafeConfigurationAndCannotBindAcrossCafes" methodname="BusinessDayCanBindBeforeCafeConfigurationAndCannotBindAcrossCafes" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyLifecycleTests" runstate="Runnable" seed="1586685908" result="Passed" start-time="2026-12-06 05:42:42Z" end-time="2026-12-06 05:42:42Z" duration="0.363068" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1087" name="ClosingPaymentBelongsToClosingDay" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyLifecycleTests.ClosingPaymentBelongsToClosingDay" methodname="ClosingPaymentBelongsToClosingDay" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyLifecycleTests" runstate="Runnable" seed="1721635911" result="Passed" start-time="2026-12-06 05:42:42Z" end-time="2026-12-06 05:42:45Z" duration="2.895772" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[NATIVE_ADMISSION_PREP sameAnchor=True sameEntry=True fullKey=9c5ba48251b84a33ba7bee9967989258/e1/0f2303a77a9f483aa794c2b5118c7ae9-00000001/counter-admission/g5/r3/0f2303a77a9f483aa794c2b5118c7ae9-00000001 firstFrame=15257 waited=1 initialSequence=0 firstPositiveSequence=3 sequenceTransitions=1 queries=1 acquired=0 unbornCanonicalAndNativeAbsent=True olderProgressAllowed=True
+NATIVE_ADMISSION_PREP sameAnchor=True sameEntry=True fullKey=9c5ba48251b84a33ba7bee9967989258/e1/0f2303a77a9f483aa794c2b5118c7ae9-00000002/counter-admission/g11/r3/0f2303a77a9f483aa794c2b5118c7ae9-00000002 firstFrame=16324 waited=1 initialSequence=0 firstPositiveSequence=9 sequenceTransitions=1 queries=1 acquired=0 unbornCanonicalAndNativeAbsent=True olderProgressAllowed=True
+Closing before drain: real paid cup, Barista Returning, customer capacity in use.
+NATIVE_ADMISSION_PREP sameAnchor=True sameEntry=True fullKey=9c5ba48251b84a33ba7bee9967989258/e1/0f2303a77a9f483aa794c2b5118c7ae9-00000003/counter-admission/g17/r3/0f2303a77a9f483aa794c2b5118c7ae9-00000003 firstFrame=17380 waited=1 initialSequence=0 firstPositiveSequence=15 sequenceTransitions=1 queries=1 acquired=0 unbornCanonicalAndNativeAbsent=True olderProgressAllowed=True
+]]></output>
+                </test-case>
+                <test-case id="1092" name="CupDisableRebindCannotPublishRefundBeforeRealSceneCleanup" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyLifecycleTests.CupDisableRebindCannotPublishRefundBeforeRealSceneCleanup" methodname="CupDisableRebindCannotPublishRefundBeforeRealSceneCleanup" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyLifecycleTests" runstate="Runnable" seed="1234904933" result="Passed" start-time="2026-12-06 05:42:45Z" end-time="2026-12-06 05:42:46Z" duration="1.094555" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[NATIVE_ADMISSION_PREP sameAnchor=True sameEntry=True fullKey=7835ba96c78d4854936be0dd4c5ea738/e1/37be6e2de9e44610a13047830efed1bd-00000001/counter-admission/g5/r3/37be6e2de9e44610a13047830efed1bd-00000001 firstFrame=17925 waited=1 initialSequence=0 firstPositiveSequence=3 sequenceTransitions=1 queries=1 acquired=0 unbornCanonicalAndNativeAbsent=True olderProgressAllowed=True
+]]></output>
+                </test-case>
+                <test-case id="1086" name="DestroyedClosingProviderCannotRestartWithAnUnpaidLiveVisitor" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyLifecycleTests.DestroyedClosingProviderCannotRestartWithAnUnpaidLiveVisitor" methodname="DestroyedClosingProviderCannotRestartWithAnUnpaidLiveVisitor" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyLifecycleTests" runstate="Runnable" seed="1943314912" result="Passed" start-time="2026-12-06 05:42:46Z" end-time="2026-12-06 05:42:46Z" duration="0.370849" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[NATIVE_ADMISSION_PREP sameAnchor=True sameEntry=True fullKey=04f418e8331b4431ab8d04c8fa726a7c/e1/4b4732e825634f89bcde0639da0e46b8-00000001/counter-admission/g5/r3/4b4732e825634f89bcde0639da0e46b8-00000001 firstFrame=18589 waited=1 initialSequence=0 firstPositiveSequence=3 sequenceTransitions=1 queries=1 acquired=0 unbornCanonicalAndNativeAbsent=True olderProgressAllowed=True
+]]></output>
+                </test-case>
+                <test-case id="1085" name="DestroyedEmptyDayProviderStaysClosedUntilItsReplacementBinds" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyLifecycleTests.DestroyedEmptyDayProviderStaysClosedUntilItsReplacementBinds" methodname="DestroyedEmptyDayProviderStaysClosedUntilItsReplacementBinds" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyLifecycleTests" runstate="Runnable" seed="686462118" result="Passed" start-time="2026-12-06 05:42:46Z" end-time="2026-12-06 05:42:47Z" duration="0.370932" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1088" name="DisabledOrUnboundBusinessDayStopsPaymentUntilTheSameOwnerReturns" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyLifecycleTests.DisabledOrUnboundBusinessDayStopsPaymentUntilTheSameOwnerReturns" methodname="DisabledOrUnboundBusinessDayStopsPaymentUntilTheSameOwnerReturns" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyLifecycleTests" runstate="Runnable" seed="204975536" result="Passed" start-time="2026-12-06 05:42:47Z" end-time="2026-12-06 05:42:47Z" duration="0.659945" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[NATIVE_ADMISSION_PREP sameAnchor=True sameEntry=True fullKey=b7ecfb6d089342599c912f8b84d5a91e/e1/c7ac176ce5a9423f914b855641d02825-00000001/counter-admission/g5/r3/c7ac176ce5a9423f914b855641d02825-00000001 firstFrame=18614 waited=1 initialSequence=0 firstPositiveSequence=3 sequenceTransitions=1 queries=1 acquired=0 unbornCanonicalAndNativeAbsent=True olderProgressAllowed=True
+]]></output>
+                </test-case>
+                <test-case id="1094" name="DisableEnableAndLayoutKeepHistoryWhileReplacementRemainsRejected" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyLifecycleTests.DisableEnableAndLayoutKeepHistoryWhileReplacementRemainsRejected" methodname="DisableEnableAndLayoutKeepHistoryWhileReplacementRemainsRejected" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyLifecycleTests" runstate="Runnable" seed="1252011543" result="Passed" start-time="2026-12-06 05:42:47Z" end-time="2026-12-06 05:42:48Z" duration="0.803981" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[NATIVE_ADMISSION_PREP sameAnchor=True sameEntry=True fullKey=c6bed32260ad4ed28840e6bd30b7f532/e1/819f67469a4348b08a0a60dadc7a5a8a-00000001/counter-admission/g5/r3/819f67469a4348b08a0a60dadc7a5a8a-00000001 firstFrame=18810 waited=1 initialSequence=0 firstPositiveSequence=3 sequenceTransitions=1 queries=1 acquired=0 unbornCanonicalAndNativeAbsent=True olderProgressAllowed=True
+]]></output>
+                </test-case>
+                <test-case id="1091" name="EconomyChangeListenerCanReconfigureAndThrowAfterTheSinglePaymentCommit" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyLifecycleTests.EconomyChangeListenerCanReconfigureAndThrowAfterTheSinglePaymentCommit" methodname="EconomyChangeListenerCanReconfigureAndThrowAfterTheSinglePaymentCommit" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyLifecycleTests" runstate="Runnable" seed="1570351125" result="Passed" start-time="2026-12-06 05:42:48Z" end-time="2026-12-06 05:42:49Z" duration="0.659871" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[NATIVE_ADMISSION_PREP sameAnchor=True sameEntry=True fullKey=dcb96018b03e4cfc925f0e12dd43626c/e1/53352675bc33410faf158e7b57536f7c-00000001/counter-admission/g5/r3/53352675bc33410faf158e7b57536f7c-00000001 firstFrame=19115 waited=1 initialSequence=0 firstPositiveSequence=3 sequenceTransitions=1 queries=1 acquired=0 unbornCanonicalAndNativeAbsent=True olderProgressAllowed=True
+InvalidOperationException: P16 test listener failure
+AnimalCafe.Tests.PlayMode.Phase16.EconomyLifecycleTests+<>c__DisplayClass8_0.<EconomyChangeListenerCanReconfigureAndThrowAfterTheSinglePaymentCommit>b__0 () (at Assets/Tests/PlayMode/EditorSceneLoading/Phase16/EconomyLifecycleTests.cs:265)
+AnimalCafe.CafeLoop.CafeLoopController.PublishEconomyChanges () (at Assets/Scripts/CafeLoop/CafeLoopController.cs:97)
+UnityEngine.Debug:LogException(Exception, Object)
+AnimalCafe.CafeLoop.CafeLoopController:PublishEconomyChanges() (at Assets/Scripts/CafeLoop/CafeLoopController.cs:98)
+AnimalCafe.BusinessDay.BusinessDayController:Publish(Double, Boolean) (at Assets/Scripts/BusinessDay/BusinessDayController.cs:85)
+AnimalCafe.BusinessDay.BusinessDayController:AfterService(BusinessDayDrainResult) (at Assets/Scripts/BusinessDay/BusinessDayController.cs:59)
+AnimalCafe.CafeLoop.CafeLoopController:Step(Single) (at Assets/Scripts/CafeLoop/CafeLoopController.cs:369)
+AnimalCafe.CafeLoop.CafeLoopController:Update() (at Assets/Scripts/CafeLoop/CafeLoopController.cs:333)
+
+]]></output>
+                </test-case>
+                <test-case id="1093" name="EmptyReconfigureRotatesSessionIdentityAndSameConfigurationKeepsTheLedger" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyLifecycleTests.EmptyReconfigureRotatesSessionIdentityAndSameConfigurationKeepsTheLedger" methodname="EmptyReconfigureRotatesSessionIdentityAndSameConfigurationKeepsTheLedger" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyLifecycleTests" runstate="Runnable" seed="1127064938" result="Passed" start-time="2026-12-06 05:42:49Z" end-time="2026-12-06 05:42:50Z" duration="0.981574" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[NATIVE_ADMISSION_PREP sameAnchor=True sameEntry=True fullKey=f1fa35b47cfd4619a45fc9000f280cb1/e1/60e57e3e696f44fb82e50b5e491b78fd-00000001/counter-admission/g3/r4/60e57e3e696f44fb82e50b5e491b78fd-00000001 firstFrame=19421 waited=1 initialSequence=0 firstPositiveSequence=1 sequenceTransitions=1 queries=1 acquired=0 unbornCanonicalAndNativeAbsent=True olderProgressAllowed=True
+]]></output>
+                </test-case>
+                <test-case id="1090" name="ReentrantDayListenerReadsCommittedArchiveAndCannotPublishAnOlderDayAfterReopening" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyLifecycleTests.ReentrantDayListenerReadsCommittedArchiveAndCannotPublishAnOlderDayAfterReopening" methodname="ReentrantDayListenerReadsCommittedArchiveAndCannotPublishAnOlderDayAfterReopening" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyLifecycleTests" runstate="Runnable" seed="1398621819" result="Passed" start-time="2026-12-06 05:42:50Z" end-time="2026-12-06 05:42:50Z" duration="0.367108" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1089" name="RejectedLedgerDayClosesAdmissionBeforeAnyOrderOrCapacityReservation" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyLifecycleTests.RejectedLedgerDayClosesAdmissionBeforeAnyOrderOrCapacityReservation" methodname="RejectedLedgerDayClosesAdmissionBeforeAnyOrderOrCapacityReservation" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyLifecycleTests" runstate="Runnable" seed="541196349" result="Passed" start-time="2026-12-06 05:42:50Z" end-time="2026-12-06 05:42:51Z" duration="0.370471" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1095" name="SerializedPriceEditPreservesExistingRefundAndAppliesToANewCafe" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyLifecycleTests.SerializedPriceEditPreservesExistingRefundAndAppliesToANewCafe" methodname="SerializedPriceEditPreservesExistingRefundAndAppliesToANewCafe" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyLifecycleTests" runstate="Runnable" seed="15220533" result="Passed" start-time="2026-12-06 05:42:51Z" end-time="2026-12-06 05:42:52Z" duration="1.085160" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[NATIVE_ADMISSION_PREP sameAnchor=True sameEntry=True fullKey=00de7f1a39ca460b91984181007af29e/e1/77c45947f8834ae1bae8f72a407942c3-00000001/counter-admission/g5/r3/77c45947f8834ae1bae8f72a407942c3-00000001 firstFrame=19926 waited=1 initialSequence=0 firstPositiveSequence=3 sequenceTransitions=1 queries=1 acquired=0 unbornCanonicalAndNativeAbsent=True olderProgressAllowed=True
+NATIVE_ADMISSION_PREP sameAnchor=True sameEntry=True fullKey=5d398f13698f42218b0f1e6616fdb9b3/e1/77c45947f8834ae1bae8f72a407942c3-00000002/counter-admission/g3/r4/77c45947f8834ae1bae8f72a407942c3-00000002 firstFrame=20220 waited=1 initialSequence=0 firstPositiveSequence=1 sequenceTransitions=1 queries=1 acquired=0 unbornCanonicalAndNativeAbsent=True olderProgressAllowed=True
+]]></output>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1096" name="EconomyUiSceneTests" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyUiSceneTests" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyUiSceneTests" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-12-06 05:42:52Z" end-time="2026-12-06 05:42:59Z" duration="7.591692" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1103" name="BackgroundClickKeepsKeyboardMoveAndSubmitAvailable" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyUiSceneTests.BackgroundClickKeepsKeyboardMoveAndSubmitAvailable" methodname="BackgroundClickKeepsKeyboardMoveAndSubmitAvailable" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyUiSceneTests" runstate="Runnable" seed="1131657685" result="Passed" start-time="2026-12-06 05:42:52Z" end-time="2026-12-06 05:42:52Z" duration="0.490833" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1111" name="DecorationWheelOnlyZoomsOutsideVisibleReport" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyUiSceneTests.DecorationWheelOnlyZoomsOutsideVisibleReport" methodname="DecorationWheelOnlyZoomsOutsideVisibleReport" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyUiSceneTests" runstate="Runnable" seed="642892844" result="Passed" start-time="2026-12-06 05:42:52Z" end-time="2026-12-06 05:42:53Z" duration="0.393773" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1105" name="DestroyedOwnerImmediatelyInvalidatesSurvivingHudDespiteListenerFailure" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyUiSceneTests.DestroyedOwnerImmediatelyInvalidatesSurvivingHudDespiteListenerFailure" methodname="DestroyedOwnerImmediatelyInvalidatesSurvivingHudDespiteListenerFailure" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyUiSceneTests" runstate="Runnable" seed="1831130382" result="Passed" start-time="2026-12-06 05:42:53Z" end-time="2026-12-06 05:42:53Z" duration="0.375568" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[InvalidOperationException: P16 terminal report listener failure
+AnimalCafe.Tests.PlayMode.Phase16.EconomyUiSceneTests+<>c.<DestroyedOwnerImmediatelyInvalidatesSurvivingHudDespiteListenerFailure>b__9_0 () (at Assets/Tests/PlayMode/EditorSceneLoading/Phase16/EconomyUiSceneTests.cs:292)
+AnimalCafe.CafeLoop.CafeLoopController.PublishEconomyChanges () (at Assets/Scripts/CafeLoop/CafeLoopController.cs:97)
+UnityEngine.Debug:LogException(Exception, Object)
+AnimalCafe.CafeLoop.CafeLoopController:PublishEconomyChanges() (at Assets/Scripts/CafeLoop/CafeLoopController.cs:98)
+AnimalCafe.CafeLoop.CafeLoopController:OnDestroy() (at Assets/Scripts/CafeLoop/CafeLoopController.cs:601)
+UnityEngine.Object:DestroyImmediate(Object)
+AnimalCafe.Tests.PlayMode.Phase16.<DestroyedOwnerImmediatelyInvalidatesSurvivingHudDespiteListenerFailure>d__9:MoveNext() (at Assets/Tests/PlayMode/EditorSceneLoading/Phase16/EconomyUiSceneTests.cs:305)
+UnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr)
+
+]]></output>
+                </test-case>
+                <test-case id="1106" name="DestroyingOwnerInsidePublicationReachesLaterListenersOnceWithUnavailableState" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyUiSceneTests.DestroyingOwnerInsidePublicationReachesLaterListenersOnceWithUnavailableState" methodname="DestroyingOwnerInsidePublicationReachesLaterListenersOnceWithUnavailableState" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyUiSceneTests" runstate="Runnable" seed="1117107026" result="Passed" start-time="2026-12-06 05:42:53Z" end-time="2026-12-06 05:42:53Z" duration="0.377082" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1104" name="DisabledNavigationClickKeepsKeyboardMoveAndSubmitAvailable" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyUiSceneTests.DisabledNavigationClickKeepsKeyboardMoveAndSubmitAvailable" methodname="DisabledNavigationClickKeepsKeyboardMoveAndSubmitAvailable" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyUiSceneTests" runstate="Runnable" seed="1663910034" result="Passed" start-time="2026-12-06 05:42:53Z" end-time="2026-12-06 05:42:54Z" duration="0.384833" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1097" name="EmptyReportOpensOnlyOnRequestAndDoesNotInventMetrics" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyUiSceneTests.EmptyReportOpensOnlyOnRequestAndDoesNotInventMetrics" methodname="EmptyReportOpensOnlyOnRequestAndDoesNotInventMetrics" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyUiSceneTests" runstate="Runnable" seed="1386584345" result="Passed" start-time="2026-12-06 05:42:54Z" end-time="2026-12-06 05:42:54Z" duration="0.370857" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1098" name="HistoryShowsTwoArchivedMetricsAndReopenReturnsToLatest" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyUiSceneTests.HistoryShowsTwoArchivedMetricsAndReopenReturnsToLatest" methodname="HistoryShowsTwoArchivedMetricsAndReopenReturnsToLatest" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyUiSceneTests" runstate="Runnable" seed="550905397" result="Passed" start-time="2026-12-06 05:42:54Z" end-time="2026-12-06 05:42:55Z" duration="0.639675" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1110" name="NormalWheelOnlyZoomsOutsideVisibleReport" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyUiSceneTests.NormalWheelOnlyZoomsOutsideVisibleReport" methodname="NormalWheelOnlyZoomsOutsideVisibleReport" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyUiSceneTests" runstate="Runnable" seed="654325284" result="Passed" start-time="2026-12-06 05:42:55Z" end-time="2026-12-06 05:42:55Z" duration="0.404835" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1108" name="OnlyVisibleReportBackgroundAndDescendantsOwnPanelInput" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyUiSceneTests.OnlyVisibleReportBackgroundAndDescendantsOwnPanelInput" methodname="OnlyVisibleReportBackgroundAndDescendantsOwnPanelInput" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyUiSceneTests" runstate="Runnable" seed="1045735508" result="Passed" start-time="2026-12-06 05:42:55Z" end-time="2026-12-06 05:42:55Z" duration="0.393972" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1099" name="OwnerNotificationsRefreshBalanceAndOpenEmptyReportPastAThrowingListener" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyUiSceneTests.OwnerNotificationsRefreshBalanceAndOpenEmptyReportPastAThrowingListener" methodname="OwnerNotificationsRefreshBalanceAndOpenEmptyReportPastAThrowingListener" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyUiSceneTests" runstate="Runnable" seed="977869645" result="Passed" start-time="2026-12-06 05:42:55Z" end-time="2026-12-06 05:42:56Z" duration="0.404622" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[InvalidOperationException: P16 report test listener failure
+AnimalCafe.Tests.PlayMode.Phase16.EconomyUiSceneTests+<>c.<OwnerNotificationsRefreshBalanceAndOpenEmptyReportPastAThrowingListener>b__2_0 () (at Assets/Tests/PlayMode/EditorSceneLoading/Phase16/EconomyUiSceneTests.cs:94)
+AnimalCafe.CafeLoop.CafeLoopController.PublishEconomyChanges () (at Assets/Scripts/CafeLoop/CafeLoopController.cs:97)
+UnityEngine.Debug:LogException(Exception, Object)
+AnimalCafe.CafeLoop.CafeLoopController:PublishEconomyChanges() (at Assets/Scripts/CafeLoop/CafeLoopController.cs:98)
+AnimalCafe.BusinessDay.BusinessDayController:Publish(Double, Boolean) (at Assets/Scripts/BusinessDay/BusinessDayController.cs:85)
+AnimalCafe.BusinessDay.BusinessDayController:BeforeService() (at Assets/Scripts/BusinessDay/BusinessDayController.cs:53)
+AnimalCafe.Tests.PlayMode.Phase16.<OwnerNotificationsRefreshBalanceAndOpenEmptyReportPastAThrowingListener>d__2:MoveNext() (at Assets/Tests/PlayMode/EditorSceneLoading/Phase16/EconomyUiSceneTests.cs:103)
+UnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr)
+
+InvalidOperationException: P16 report test listener failure
+AnimalCafe.Tests.PlayMode.Phase16.EconomyUiSceneTests+<>c.<OwnerNotificationsRefreshBalanceAndOpenEmptyReportPastAThrowingListener>b__2_0 () (at Assets/Tests/PlayMode/EditorSceneLoading/Phase16/EconomyUiSceneTests.cs:94)
+AnimalCafe.CafeLoop.CafeLoopController.PublishEconomyChanges () (at Assets/Scripts/CafeLoop/CafeLoopController.cs:97)
+UnityEngine.Debug:LogException(Exception, Object)
+AnimalCafe.CafeLoop.CafeLoopController:PublishEconomyChanges() (at Assets/Scripts/CafeLoop/CafeLoopController.cs:98)
+AnimalCafe.BusinessDay.BusinessDayController:Publish(Double, Boolean) (at Assets/Scripts/BusinessDay/BusinessDayController.cs:85)
+AnimalCafe.BusinessDay.BusinessDayController:AfterService(BusinessDayDrainResult) (at Assets/Scripts/BusinessDay/BusinessDayController.cs:59)
+AnimalCafe.Tests.PlayMode.Phase16.EconomyUiSceneTests:ArchiveAtDeadline() (at Assets/Tests/PlayMode/EditorSceneLoading/Phase16/EconomyUiSceneTests.cs:591)
+AnimalCafe.Tests.PlayMode.Phase16.<OwnerNotificationsRefreshBalanceAndOpenEmptyReportPastAThrowingListener>d__2:MoveNext() (at Assets/Tests/PlayMode/EditorSceneLoading/Phase16/EconomyUiSceneTests.cs:108)
+UnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr)
+
+]]></output>
+                </test-case>
+                <test-case id="1107" name="OwnerSceneUnloadInvalidatesReportInSurvivingScene" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyUiSceneTests.OwnerSceneUnloadInvalidatesReportInSurvivingScene" methodname="OwnerSceneUnloadInvalidatesReportInSurvivingScene" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyUiSceneTests" runstate="Runnable" seed="1769981353" result="Passed" start-time="2026-12-06 05:42:56Z" end-time="2026-12-06 05:42:56Z" duration="0.395041" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1109" name="PointerOnReportAndClosingReleaseDoNotSelectTheWorld" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyUiSceneTests.PointerOnReportAndClosingReleaseDoNotSelectTheWorld" methodname="PointerOnReportAndClosingReleaseDoNotSelectTheWorld" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyUiSceneTests" runstate="Runnable" seed="1766020638" result="Passed" start-time="2026-12-06 05:42:56Z" end-time="2026-12-06 05:42:57Z" duration="0.414293" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1100" name="RebindAndEnableRestoreCurrentLedgerWithoutResubscribingTwice" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyUiSceneTests.RebindAndEnableRestoreCurrentLedgerWithoutResubscribingTwice" methodname="RebindAndEnableRestoreCurrentLedgerWithoutResubscribingTwice" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyUiSceneTests" runstate="Runnable" seed="1142907537" result="Passed" start-time="2026-12-06 05:42:57Z" end-time="2026-12-06 05:42:58Z" duration="0.973655" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1112" name="ReportFitsLandscapeSafeViewport" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyUiSceneTests.ReportFitsLandscapeSafeViewport" methodname="ReportFitsLandscapeSafeViewport" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyUiSceneTests" runstate="Runnable" seed="425636099" result="Passed" start-time="2026-12-06 05:42:58Z" end-time="2026-12-06 05:42:58Z" duration="0.402464" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1113" name="ReportFitsPortraitSafeViewport" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyUiSceneTests.ReportFitsPortraitSafeViewport" methodname="ReportFitsPortraitSafeViewport" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyUiSceneTests" runstate="Runnable" seed="933075673" result="Passed" start-time="2026-12-06 05:42:58Z" end-time="2026-12-06 05:42:58Z" duration="0.392062" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1101" name="ReportNavigationPreservesPauseFastSpeedAndIndependentBusinessClock" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyUiSceneTests.ReportNavigationPreservesPauseFastSpeedAndIndependentBusinessClock" methodname="ReportNavigationPreservesPauseFastSpeedAndIndependentBusinessClock" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyUiSceneTests" runstate="Runnable" seed="1859700776" result="Passed" start-time="2026-12-06 05:42:58Z" end-time="2026-12-06 05:42:59Z" duration="0.388709" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1102" name="ReportTakesFocusAndSharedCancelReturnsItToEntry" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyUiSceneTests.ReportTakesFocusAndSharedCancelReturnsItToEntry" methodname="ReportTakesFocusAndSharedCancelReturnsItToEntry" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyUiSceneTests" runstate="Runnable" seed="1725861208" result="Passed" start-time="2026-12-06 05:42:59Z" end-time="2026-12-06 05:42:59Z" duration="0.384150" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Saving results to: C:/Users/zheng/AppData/LocalLow/DefaultCompany/AnimalCafe\TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

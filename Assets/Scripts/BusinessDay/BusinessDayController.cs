@@ -12,6 +12,8 @@ namespace AnimalCafe.BusinessDay
         [SerializeField] private bool validationMode;
         private BusinessDayService service;
         private Func<double> readNow;
+        private long? publishingTransition;
+        private long latestPublishedTransition;
         public event Action<BusinessDaySnapshot> SnapshotChanged;
         public BusinessDaySnapshot Snapshot => service?.GetSnapshot(readNow());
         public bool IsValidationMode => validationMode;
@@ -32,8 +34,9 @@ namespace AnimalCafe.BusinessDay
             service=new BusinessDayService(settings,this.readNow());
             if(isActiveAndEnabled) loop.RegisterBusinessDay(this);
         }
-        public bool CanAdmitNow() => isActiveAndEnabled && loop!=null && loop.isActiveAndEnabled &&
-            service!=null && service.CanAdmit(readNow());
+        internal bool IsInitializedFor(CafeLoopController owner) => service!=null && ReferenceEquals(loop,owner);
+        private bool CanDrive => service!=null && loop!=null && loop.IsBusinessDayOwner(this);
+        public bool CanAdmitNow() => CanDrive && loop.EconomyDayIsReady && service.CanAdmit(readNow());
         public void RecordLayoutInterruption(long layoutVersion)
         {
             if(service==null) throw new InvalidOperationException("Business Day recorder尚未初始化。");
@@ -43,21 +46,43 @@ namespace AnimalCafe.BusinessDay
         }
         public void BeforeService()
         {
-            if(service==null || !isActiveAndEnabled) return;
+            if(!CanDrive) return;
             // 时钟读数异常也先关门；失败不会留下driver上帧缓存的允许状态。
             loop.SetAdmissionEnabled(false);
             var now=readNow(); service.BeforeService(now);
-            loop.SetAdmissionEnabled(service.CanAdmit(now));
-            var value=service.GetSnapshot(now);
-            if(value.Phase==BusinessDayPhase.Closing)loop.CancelUnbornAdmissionForClosing();
-            SnapshotChanged?.Invoke(value);
+            Publish(now,cancelUnborn:true);
         }
         public void AfterService(BusinessDayDrainResult drain)
         {
-            if(service==null || !isActiveAndEnabled) return;
+            if(!CanDrive) return;
             var now=readNow(); service.AfterService(now,drain);
-            loop.SetAdmissionEnabled(service.CanAdmit(now));
-            SnapshotChanged?.Invoke(service.GetSnapshot(now));
+            Publish(now,cancelUnborn:false);
+        }
+        private void Publish(double now,bool cancelUnborn)
+        {
+            var value=service.GetSnapshot(now);
+            var synced=loop.SyncEconomyDay(value);
+            loop.SetAdmissionEnabled(synced && service.CanAdmit(now));
+            if(cancelUnborn && value.Phase==BusinessDayPhase.Closing) loop.CancelUnbornAdmissionForClosing();
+            try
+            {
+                latestPublishedTransition=value.TransitionSequence;
+                var listeners=SnapshotChanged;
+                if(publishingTransition==value.TransitionSequence || listeners==null) return;
+                var outer=publishingTransition;
+                publishingTransition=value.TransitionSequence;
+                try
+                {
+                    foreach(Action<BusinessDaySnapshot> listener in listeners.GetInvocationList())
+                    {
+                        // A synchronous listener may cross another boundary. Do not then publish the older day.
+                        if(!CanDrive || latestPublishedTransition!=value.TransitionSequence) break;
+                        listener(value);
+                    }
+                }
+                finally { publishingTransition=outer; }
+            }
+            finally { loop.PublishEconomyChanges(); }
         }
         private void Start()
         {
