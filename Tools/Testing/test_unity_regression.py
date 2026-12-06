@@ -9,7 +9,7 @@ from unity_regression import filters, verify
 
 class RegressionContractTests(unittest.TestCase):
     def reports(self, folder, *, missing=False, failed=False, count_delta=0):
-        for mode, count in (("edit", 1582 + count_delta), ("play", 180)):
+        for mode, count in (("edit", 1623 + count_delta), ("play", 232)):
             if missing and mode == "play":
                 continue
             root = ET.Element("test-run", result="Passed", passed=str(count),
@@ -24,8 +24,10 @@ class RegressionContractTests(unittest.TestCase):
             ET.ElementTree(root).write(Path(folder) / f"{mode}mode-results.xml")
 
     def test_exact_shared_scope_and_no_diagnostic_flags(self):
-        self.assertEqual(len(filters("edit")), 4)
-        self.assertEqual(len(filters("play")), 100)
+        self.assertEqual(len(filters("edit")), 5)
+        self.assertEqual(len(filters("play")), 101)
+        self.assertEqual(filters("edit")[-1], "AnimalCafe.Tests.EditMode.Phase16")
+        self.assertEqual(filters("play")[-1], "AnimalCafe.Tests.PlayMode.Phase16")
         self.assertTrue(all(item.startswith("AnimalCafe.Tests.") for item in filters("all")))
 
     def test_complete_compact_reports_pass_and_report_skip(self):
@@ -33,9 +35,10 @@ class RegressionContractTests(unittest.TestCase):
             self.reports(folder)
             path = Path(folder) / "playmode-results.xml"
             tree = ET.parse(path)
-            tree.getroot().set("passed", "179")
-            tree.getroot().set("skipped", "1")
-            tree.getroot()[-1].set("result", "Skipped")
+            root = tree.getroot()
+            root.set("passed", str(len(root) - 1))
+            root.set("skipped", "1")
+            root[-1].set("result", "Skipped")
             tree.write(path)
             result = verify(Path(folder), "compact")
             self.assertEqual(result[1]["skipped"], 1)
@@ -57,13 +60,23 @@ class RegressionContractTests(unittest.TestCase):
             self.reports(folder)
             path = Path(folder) / "playmode-results.xml"
             tree = ET.parse(path)
-            tree.getroot().set("passed", "0")
-            tree.getroot().set("skipped", "180")
-            tree.getroot().set("result", "Skipped")
-            for case in tree.getroot():
+            root = tree.getroot()
+            root.set("passed", "0")
+            root.set("skipped", str(len(root)))
+            root.set("result", "Skipped")
+            for case in root:
                 case.set("result", "Skipped")
             tree.write(path)
             with self.assertRaises(ValueError):
+                verify(Path(folder), "compact")
+
+    def test_empty_nunit_report_cannot_pass_with_green_summary(self):
+        with tempfile.TemporaryDirectory() as folder:
+            self.reports(folder)
+            path = Path(folder) / "playmode-results.xml"
+            ET.ElementTree(ET.Element("test-run", result="Passed", total="0", passed="0",
+                                      failed="0", skipped="0", inconclusive="0")).write(path)
+            with self.assertRaisesRegex(ValueError, "Incomplete or failed Unity test run"):
                 verify(Path(folder), "compact")
 
     def test_inconclusive_case_cannot_be_hidden_by_green_summary(self):

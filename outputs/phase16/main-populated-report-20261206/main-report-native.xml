@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="3" result="Passed" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-06 05:31:02Z" end-time="2026-12-06 05:31:27Z" duration="24.8959363">
+  <test-suite type="TestSuite" id="2915" name="AnimalCafe" fullname="AnimalCafe" runstate="Runnable" testcasecount="1720" result="Passed" start-time="2026-12-06 05:31:02Z" end-time="2026-12-06 05:31:27Z" duration="24.895936" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="2010" name="AnimalCafe.EditorSceneLoading.PlayModeTests.dll" fullname="E:/Unity/Project/AnimalCafe/.worktrees/phase-16-economy/Library/ScriptAssemblies/AnimalCafe.EditorSceneLoading.PlayModeTests.dll" runstate="Runnable" testcasecount="932" result="Passed" start-time="2026-12-06 05:31:02Z" end-time="2026-12-06 05:31:27Z" duration="24.814497" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="273328" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="2011" name="AnimalCafe" fullname="AnimalCafe" runstate="Runnable" testcasecount="932" result="Passed" start-time="2026-12-06 05:31:02Z" end-time="2026-12-06 05:31:27Z" duration="24.767336" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="2012" name="Tests" fullname="AnimalCafe.Tests" runstate="Runnable" testcasecount="932" result="Passed" start-time="2026-12-06 05:31:02Z" end-time="2026-12-06 05:31:27Z" duration="24.749472" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="2013" name="PlayMode" fullname="AnimalCafe.Tests.PlayMode" runstate="Runnable" testcasecount="932" result="Passed" start-time="2026-12-06 05:31:02Z" end-time="2026-12-06 05:31:27Z" duration="24.730862" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="2014" name="Phase16" fullname="AnimalCafe.Tests.PlayMode.Phase16" runstate="Runnable" testcasecount="52" result="Passed" start-time="2026-12-06 05:31:02Z" end-time="2026-12-06 05:31:27Z" duration="24.694184" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1058" name="EconomyInstalledSceneTests" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyInstalledSceneTests" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyInstalledSceneTests" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-12-06 05:31:02Z" end-time="2026-12-06 05:31:27Z" duration="24.688116" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1060" name="MainRealSalesArchiveAcrossFormalDaysAndNavigateInBothSizes" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyInstalledSceneTests.MainRealSalesArchiveAcrossFormalDaysAndNavigateInBothSizes" methodname="MainRealSalesArchiveAcrossFormalDaysAndNavigateInBothSizes" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyInstalledSceneTests" runstate="Runnable" seed="1454279267" result="Passed" start-time="2026-12-06 05:31:02Z" end-time="2026-12-06 05:31:24Z" duration="21.639881" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[NATIVE_ADMISSION_PREP sameAnchor=True sameEntry=True fullKey=0d2727c23633452cbed5e9c0e72fd6c5/e1/7ad7e157a1374f6f9673d39f40431c85-00000001/counter-admission/g5/r1/7ad7e157a1374f6f9673d39f40431c85-00000001 firstFrame=28 waited=1 initialSequence=0 firstPositiveSequence=3 sequenceTransitions=1 queries=1 acquired=0 unbornCanonicalAndNativeAbsent=True olderProgressAllowed=True
+MAIN_ARCHIVE Day 1: sold=1, revenue=10, balance=10, realDrain=True
+NATIVE_ADMISSION_PREP sameAnchor=True sameEntry=True fullKey=0d2727c23633452cbed5e9c0e72fd6c5/e1/7ad7e157a1374f6f9673d39f40431c85-00000002/counter-admission/g11/r1/7ad7e157a1374f6f9673d39f40431c85-00000002 firstFrame=1003 waited=1 initialSequence=0 firstPositiveSequence=9 sequenceTransitions=1 queries=1 acquired=0 unbornCanonicalAndNativeAbsent=True olderProgressAllowed=True
+NATIVE_ADMISSION_PREP sameAnchor=True sameEntry=True fullKey=0d2727c23633452cbed5e9c0e72fd6c5/e1/7ad7e157a1374f6f9673d39f40431c85-00000003/counter-admission/g17/r1/7ad7e157a1374f6f9673d39f40431c85-00000003 firstFrame=1954 waited=1 initialSequence=0 firstPositiveSequence=15 sequenceTransitions=1 queries=1 acquired=0 unbornCanonicalAndNativeAbsent=True olderProgressAllowed=True
+MAIN_ARCHIVE Day 2: sold=2, revenue=20, balance=30, realDrain=True
+MAIN_UI 960x540: Day 2, sold=2, revenue=20, balance=30 Coins
+MAIN_UI 960x540: Day 1, sold=1, revenue=10, balance=30 Coins
+MAIN_UI 960x540: Day 2, sold=2, revenue=20, balance=30 Coins
+MAIN_UI 960x540: Day 2, sold=2, revenue=20, balance=30 Coins
+MAIN_UI 540x960: Day 2, sold=2, revenue=20, balance=30 Coins
+MAIN_UI 540x960: Day 1, sold=1, revenue=10, balance=30 Coins
+MAIN_UI 540x960: Day 2, sold=2, revenue=20, balance=30 Coins
+MAIN_UI 540x960: Day 2, sold=2, revenue=20, balance=30 Coins
+]]></output>
+                </test-case>
+                <test-case id="1059" name="MainRejectsUnreadyThenShowsActualCoffeePayment" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyInstalledSceneTests.MainRejectsUnreadyThenShowsActualCoffeePayment" methodname="MainRejectsUnreadyThenShowsActualCoffeePayment" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyInstalledSceneTests" runstate="Runnable" seed="236608880" result="Passed" start-time="2026-12-06 05:31:24Z" end-time="2026-12-06 05:31:26Z" duration="2.137424" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[NATIVE_ADMISSION_PREP sameAnchor=True sameEntry=True fullKey=d18d162b8f0749688ad304ced433f0c1/e1/53f6ade640c144419504110020aa05fd-00000001/counter-admission/g5/r1/53f6ade640c144419504110020aa05fd-00000001 firstFrame=2966 waited=1 initialSequence=0 firstPositiveSequence=3 sequenceTransitions=1 queries=1 acquired=0 unbornCanonicalAndNativeAbsent=True olderProgressAllowed=True
+]]></output>
+                </test-case>
+                <test-case id="1061" name="MainReportFitsPortraitAndLandscape" fullname="AnimalCafe.Tests.PlayMode.Phase16.EconomyInstalledSceneTests.MainReportFitsPortraitAndLandscape" methodname="MainReportFitsPortraitAndLandscape" classname="AnimalCafe.Tests.PlayMode.Phase16.EconomyInstalledSceneTests" runstate="Runnable" seed="2044664585" result="Passed" start-time="2026-12-06 05:31:26Z" end-time="2026-12-06 05:31:27Z" duration="0.891209" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Native MainCafe (960, 540): Camera=Main Camera, position=(-10.00, 10.00, -10.00), mask=-1, active renderers=88, visible=82, supports=3.
+Native MainCafe (540, 960): Camera=Main Camera, position=(-10.00, 10.00, -10.00), mask=-1, active renderers=88, visible=81, supports=3.
+Saving results to: C:/Users/zheng/AppData/LocalLow/DefaultCompany/AnimalCafe\TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

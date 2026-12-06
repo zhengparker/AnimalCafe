@@ -161,7 +161,7 @@ namespace AnimalCafe.Input
 
             var zoomDelta = mouse.scroll.ReadValue().y;
             if (!Mathf.Approximately(zoomDelta, 0f)
-                && IsPointerOverVisibleReadiness(pointerPosition))
+                && PointerOwnsWheel(pointerPosition))
             {
                 zoomDelta = 0f;
             }
@@ -297,13 +297,16 @@ namespace AnimalCafe.Input
             return false;
         }
 
-        private bool IsPointerOverVisibleReadiness(Vector2 screenPosition)
+        private bool PointerOwnsWheel(Vector2 screenPosition)
         {
             RaycastUi(screenPosition);
             for (var index = 0; index < uiRaycastResults.Count; index++)
             {
-                var readiness = uiRaycastResults[index].gameObject
-                    .GetComponentInParent<ValidationMessageView>();
+                var hit = uiRaycastResults[index];
+                var report = hit.gameObject.GetComponentInParent<AnimalCafe.Economy.DailyReportView>();
+                if (hit.module is GraphicRaycaster && report != null && report.OwnsPanelTarget(hit.gameObject.transform))
+                    return true;
+                var readiness = hit.gameObject.GetComponentInParent<ValidationMessageView>();
                 if (readiness != null
                     && readiness.IsVisible
                     && readiness.gameObject.activeInHierarchy)

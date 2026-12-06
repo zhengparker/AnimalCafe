@@ -1,0 +1,33 @@
+{
+  "MainNative": {
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "editorExit": 0
+  },
+  "P16GraphicsBatch": {
+    "passed": 52,
+    "failed": 0,
+    "skipped": 0,
+    "cliExit": 0
+  },
+  "NativeExtendedFailureRetained": {
+    "passed": 50,
+    "failed": 2,
+    "viewportModeMismatch": true
+  },
+  "PythonContract": {
+    "passed": 11,
+    "failed": 0,
+    "exit": 0,
+    "command": "python -m unittest discover -s Tools/Testing -p test_unity_regression.py -v"
+  },
+  "ProductionCSharpFilesUnchanged": 289,
+  "SavedScenesUnchanged": 2,
+  "VerifiedRepresentativeScreenshots": 4,
+  "CheckedLocalLinks": 182,
+  "BrokenLinks": [],
+  "CompactPlayExpected": 232,
+  "FullSuiteRerun": false,
+  "CloudCI": false
+}

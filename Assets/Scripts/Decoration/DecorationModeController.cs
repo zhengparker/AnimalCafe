@@ -1994,26 +1994,28 @@ namespace AnimalCafe.Decoration
             var scrollDelta = mouseSource.ReadScrollDelta();
             if (scrollDelta != 0f
                 && !EditingModalOwnsInput()
-                && !IsMousePointerOverVisibleReadiness())
+                && !MousePointerOwnsWheel())
             {
                 cameraDriver.ApplyWheelZoom(scrollDelta);
             }
         }
 
-        private bool IsMousePointerOverVisibleReadiness()
+        private bool MousePointerOwnsWheel()
         {
             var mouse = Mouse.current;
-            if (mouse == null || validationMessageView == null || !validationMessageView.IsVisible
-                || !validationMessageView.gameObject.activeInHierarchy
-                || !IsUiAt(mouse.position.ReadValue())) return false;
+            if (mouse == null || !IsUiAt(mouse.position.ReadValue())) return false;
 
-            // Only an actual readiness Graphic hit owns the wheel. Informational lists pass through.
-            // 仅真实命中的 readiness UI 拦截滚轮；无底板清单让场景输入穿透。
+            // 只有命中的日报或营业提示接收滚轮 / Informational lists keep passing the wheel through.
             foreach (var hit in uiRaycastResults)
             {
-                if (hit.module is GraphicRaycaster raycaster && raycaster.isActiveAndEnabled
-                    && hit.gameObject != null
-                    && hit.gameObject.transform.IsChildOf(validationMessageView.transform)) return true;
+                if (!(hit.module is GraphicRaycaster raycaster) || !raycaster.isActiveAndEnabled || hit.gameObject == null)
+                    continue;
+                var target = hit.gameObject.transform;
+                var report = hit.gameObject.GetComponentInParent<AnimalCafe.Economy.DailyReportView>();
+                if (report != null && report.OwnsPanelTarget(target)) return true;
+                if (validationMessageView != null && validationMessageView.IsVisible &&
+                    validationMessageView.gameObject.activeInHierarchy && target.IsChildOf(validationMessageView.transform))
+                    return true;
             }
             return false;
         }

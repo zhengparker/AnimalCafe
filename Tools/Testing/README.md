@@ -1,6 +1,8 @@
 # Unity 精简回归 / Shared compact regression
 
-本地与 GitHub Actions 共用 `compact-edit.filter.txt`、`compact-play.filter.txt`。EditMode 保持4个 selectors，当前1582 cases（原1575＋本轮7）；PlayMode 保持100个 selectors、180 cases。范围包括P15营业周期、路线协调、相关导航和真实经营布局，保留全部既有测试与断言。本轮7项覆盖原Paid Native等待期间、后提交Reserve保护当前取餐侧时的原候选换侧与原期限过期，以及单侧／无Ready／未提交／不同PQS／额外身体阻挡拒绝。历次范围与实际证据见 `Docs/Phase15_Validation_Report.md`。
+本地与 GitHub Actions 共用 `compact-edit.filter.txt` 和 `compact-play.filter.txt`。P16 在两个模式各追加一个 Phase16 namespace selector，完整保留旧范围和断言。当前 discovery 基线为 EditMode **5 个 selectors、1,623 项**（旧 1,582 + P16 41），PlayMode **101 个 selectors、232 项**（旧 180 + P16 52）。原完整 XML 的 Play compact 子集为 231 项；2026-12-06 Main 非空日报补测新增 1 项，实际 P16 discovery 为 52，旧 51 个 fullname 无删除，故 EXPECTED 同步加 1；未重新执行完整 compact，不能把库存核对写成一次新的 compact PASS。原 D2 的 `SKIP / NOT_PROVEN` 继续保留。[P16 验证报告](../../Docs/Phase16_Validation_Report.md) · [新增 case inventory](../../outputs/phase16/main-populated-report-20261206/inventory.json)
+
+P15 的旧范围覆盖营业周期、路线协调、相关导航、真实经营布局，以及最后加入的 7 项 Paid Native 候选换侧与原期限测试。[P15 验证报告](../../Docs/Phase15_Validation_Report.md)
 
 CI 仍只通过 `workflow_dispatch` 手动触发，Unity登录仍须勾选 `allow_unity_login`。`test_scope` 默认 `compact`；`full` 保留为主动完整回归。两者成功均可满足 `Unity CI`，diagnosis scopes不满足。Unity版本仍6000.5.5f1；一次activation后顺序跑两模式，禁止自动activation retry。150分钟是含冷导入的上限，不是预计耗时。
 
@@ -20,6 +22,8 @@ $playFilter = python Tools/Testing/unity_regression.py filter --mode play
 ```
 
 GameCI `testMode: all` 使用两份列表的union；namespace明确区分EditMode/PlayMode，因此各平台只发现自身对应的相同范围。compact不附加诊断或到店时间重放参数。
+
+本机完整 EditMode 和 PlayMode 使用启用 graphics 的 Unity Editor，顺序执行两个模式。完整 scope 需要全部用例，命令省略 `--filter`。现有的画面、截图、`RenderTexture` 和 EditorWindow 用例依赖图形设备，`-nographics` 会使这些用例失败。[P16 实际运行记录](../../Docs/Phase16_Validation_Report.md)
 
 ## 结果核查 / Result validation
 

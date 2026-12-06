@@ -1,0 +1,26 @@
+[
+  {
+    "file": "screenshots\\MainCafe-Day1-960x540.png",
+    "width": 960,
+    "height": 540,
+    "sha256": "6C4DC5F0D2F4953AAD3FD27BB7D31336638AD5F9D025C4E0D9F3463A4134DBFB"
+  },
+  {
+    "file": "screenshots\\MainCafe-Day1-540x960.png",
+    "width": 540,
+    "height": 960,
+    "sha256": "FCD457AD3FA3FC380E955FF51B8412821427EB2CF8FC7BECE04A42904FA4CCDF"
+  },
+  {
+    "file": "screenshots\\MainCafe-Day2-960x540.png",
+    "width": 960,
+    "height": 540,
+    "sha256": "A14B93ADE915EC7EAEE43BBD12483580D32F2FA0B08173F24AD4F9B3A2C2E0E7"
+  },
+  {
+    "file": "screenshots\\MainCafe-Day2-540x960.png",
+    "width": 540,
+    "height": 960,
+    "sha256": "1579549E2B5F88BB22729028B7AF526308597BB799C79ED7A4313A25FE590C90"
+  }
+]

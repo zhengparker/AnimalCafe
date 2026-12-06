@@ -83,3 +83,21 @@ crashlytics-build.properties
 
 # P15 local regression evidence / 本地测试日志、截图及恢复备份保留在磁盘，不纳入提交
 /outputs/phase15/
+
+# P16: publish only the small Main report evidence set; retain other receipts locally.
+# P16：仅提交 Main 日报的代表截图和结果；其他本机日志、旧截图与恢复副本保留在磁盘。
+/outputs/phase16/*
+!/outputs/phase16/main-populated-report-20261206/
+/outputs/phase16/main-populated-report-20261206/*
+!/outputs/phase16/main-populated-report-20261206/main-report-native.xml
+!/outputs/phase16/main-populated-report-20261206/p16-play-batch.xml
+!/outputs/phase16/main-populated-report-20261206/p16-play-regression.xml
+!/outputs/phase16/main-populated-report-20261206/inventory.json
+!/outputs/phase16/main-populated-report-20261206/verification.json
+!/outputs/phase16/main-populated-report-20261206/screenshot-manifest.json
+!/outputs/phase16/main-populated-report-20261206/screenshots/
+/outputs/phase16/main-populated-report-20261206/screenshots/*
+!/outputs/phase16/main-populated-report-20261206/screenshots/MainCafe-Day1-960x540.png
+!/outputs/phase16/main-populated-report-20261206/screenshots/MainCafe-Day1-540x960.png
+!/outputs/phase16/main-populated-report-20261206/screenshots/MainCafe-Day2-960x540.png
+!/outputs/phase16/main-populated-report-20261206/screenshots/MainCafe-Day2-540x960.png

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using AnimalCafe.Economy;
 using AnimalCafe.Employees;
 using AnimalCafe.Layout;
 using AnimalCafe.Orders;
@@ -9,7 +10,7 @@ using AnimalCafe.Customers;
 namespace AnimalCafe.CafeLoop
 {
     // 单线程经营事实；port只在业务提交之前查询、之后发副作用。
-    // Order + local fact commits never invoke Scene ports.
+    // Order, economy and local fact commits never invoke Scene ports.
     public sealed class CafeLoopService : IDisposable
     {
         private sealed class Work
@@ -24,6 +25,7 @@ namespace AnimalCafe.CafeLoop
         }
         private readonly string sessionId;
         private readonly ICafeLoopEnvironment environment;
+        private readonly EconomyService economy;
         private OrderService orders=new OrderService();
         private CafeDeliveryStore deliveries;
         private readonly Dictionary<string,CafeOrderKey> paid=new Dictionary<string,CafeOrderKey>(StringComparer.Ordinal);
@@ -42,10 +44,11 @@ namespace AnimalCafe.CafeLoop
         private Func<OrderService,string,string,OrderResult> createOrder=(service,visit,product)=>service.Create(visit,product);
         private Func<OrderService,long,string,OrderResult> completeOrder=(service,order,visit)=>service.Complete(order,visit);
 
-        public CafeLoopService(string sessionId,ICafeLoopEnvironment environment)
+        public CafeLoopService(string sessionId,ICafeLoopEnvironment environment,EconomyService economy=null)
         {
             CafeContractRules.Identity(sessionId,nameof(sessionId));
             this.sessionId=sessionId; this.environment=environment ?? throw new ArgumentNullException(nameof(environment));
+            this.economy=economy;
             deliveries=new CafeDeliveryStore(sessionId,epoch);
         }
         public CafeLoopSnapshot Snapshot => new CafeLoopSnapshot(sessionId,epoch,
@@ -252,9 +255,23 @@ namespace AnimalCafe.CafeLoop
             // Create rejection remains Blocked; no new task, fee or timer is issued here.
             if(!environment.TryReservePickup(id,out _)) return;
             if(!Live(work) || !CanCommit(commitEpoch)) return;
+            var paymentDay=economy?.Snapshot.DayNumber ?? 0;
+            if(economy!=null)
+            {
+                var check=economy.CheckLoopPayment(sessionId,commitEpoch,paid.Count,paymentDay);
+                if(!check.Succeeded) { Block(work,"付款拒绝："+check.Reason); return; }
+            }
             var result=createOrder(orders,id,"coffee");
             if(!result.Succeeded) { Block(work,"Create拒绝："+result.FailureReason); return; }
-            var key=new CafeOrderKey(sessionId,epoch,result.Order.OrderId);
+            var key=new CafeOrderKey(sessionId,commitEpoch,result.Order.OrderId);
+            if(economy!=null)
+            {
+                // P9 在同一 epoch 内分配新订单号，清场使双方 epoch 同步推进。
+                // The loop owns its ledger epoch; no callback can invalidate the preflight.
+                var payment=economy.RecordPayment(key,paymentDay,result.Order.ProductId);
+                if(!payment.Succeeded || !payment.Changed)
+                    throw new InvalidOperationException("Validated new payment did not commit: "+payment.Reason);
+            }
             paid.Add(id,key); paidFifo.Add(id); cashier=null; // Publish before the movement port.
             pickupMoves.Add(id); MovePickup(id,commitEpoch);
         }
@@ -308,9 +325,26 @@ namespace AnimalCafe.CafeLoop
             if(!actual.IsEnabled || !actual.PickupArrived || actual.ExitArrived || !environment.CanCollect(visitId,key)) return false;
             if(!CanCommit(commitEpoch) || CollectionHead()!=visitId || !deliveries.Contains(key) ||
                 !orders.TryGetOrder(key.OrderId,out order) || order.State!=OrderState.ReadyForPickup) return false;
+            if(economy!=null)
+            {
+                var check=economy.CheckCollection(key);
+                if(!check.Succeeded)
+                {
+                    blockedCollections.Add(visitId);
+                    failure=reason="领取消费记录拒绝："+check.Reason;
+                    return false;
+                }
+            }
             var completed=completeOrder(orders,key.OrderId,visitId);
             if(!completed.Succeeded)
             { blockedCollections.Add(visitId); failure=reason="Complete拒绝："+completed.FailureReason; return false; }
+            if(economy!=null)
+            {
+                // P9 Complete 与账目提交之间没有回调 / The validated payment stays pending through P9 Complete.
+                var collection=economy.RecordCollection(key);
+                if(!collection.Succeeded || !collection.Changed)
+                    throw new InvalidOperationException("Validated collection did not commit: "+collection.Reason);
+            }
             deliveries.CommitCollection(key); collected.Add(visitId); exitMoves.Add(visitId);
             reason=""; RequestProjection();
             if(epoch==commitEpoch && !disposed) MoveExit(visitId,commitEpoch);
@@ -334,6 +368,12 @@ namespace AnimalCafe.CafeLoop
             if(version<=0) throw new ArgumentOutOfRangeException(nameof(version));
             if(disposed || version<=completedVersion) return;
             if(epoch==long.MaxValue) throw new InvalidOperationException("Order epoch exhausted");
+            // 先整批退款再退休旧单 / Commit the full refund before retiring the old order facts.
+            if(economy!=null)
+            {
+                var refund=economy.RefundUncollected(sessionId,epoch,version);
+                if(!refund.Succeeded) throw new InvalidOperationException("Economy refund rejected: "+refund.Reason);
+            }
             // Retire identities before external projection; collected exits survive.
             completedVersion=version; epoch++; permit=false; cashier=barista=null; events.Clear();
             orders=new OrderService(); deliveries=new CafeDeliveryStore(sessionId,epoch); paid.Clear(); paidFifo.Clear();
